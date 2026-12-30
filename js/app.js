@@ -24,7 +24,7 @@ document.getElementById("subbuDialogue").textContent=todayDialogue.subbu;
 const dayChip=document.createElement("span");dayChip.className="day-chip";dayChip.textContent="☀️ ఈ రోజు: "+todayDialogue.day;document.querySelector(".welcome-copy").appendChild(dayChip);
 let voiceRun=0;
 function makeTeluguUtterance(message,onDone){const u=new SpeechSynthesisUtterance(message);u.lang="te-IN";u.rate=.88;u.pitch=1.08;const telugu=window.speechSynthesis.getVoices().find(v=>/^te[-_]/i.test(v.lang));if(telugu)u.voice=telugu;if(onDone)u.onend=onDone;return u}
-function speakDialogue(role){if(appMuted){showToast("ముందుగా Speaker ఆన్ చేయండి 🔊");return}if(!("speechSynthesis" in window)){showToast("ఈ బ్రౌజర్‌లో voice అందుబాటులో లేదు");return}const run=++voiceRun;window.speechSynthesis.cancel();if(role==="suri"){const first=makeTeluguUtterance(todayDialogue.suri,()=>{if(run!==voiceRun||appMuted)return;const pause=setTimeout(()=>{if(run===voiceRun&&!appMuted)window.speechSynthesis.speak(makeTeluguUtterance(todayDialogue.subbu));},450);});window.speechSynthesis.speak(first)}else{window.speechSynthesis.speak(makeTeluguUtterance(todayDialogue.subbu))}}
+function speakDialogue(role){if(appMuted){showToast("ముందుగా Speaker ఆన్ చేయండి 🔊");return}if(!("speechSynthesis" in window)){showToast("ఈ బ్రౌజర్‌లో voice అందుబాటులో లేదు");return}voiceRun++;window.speechSynthesis.cancel();const message=role==="suri"?todayDialogue.suri:todayDialogue.subbu;window.speechSynthesis.speak(makeTeluguUtterance(message))}
 document.querySelectorAll(".voice-play").forEach(b=>b.addEventListener("click",()=>speakDialogue(b.dataset.role)));
 
 

@@ -424,3 +424,31 @@ body:has(#storiesScreen:not(.hidden)){overflow-y:auto;overflow-x:hidden}
 }
 #storiesScreen:not(.hidden){display:block;min-height:0;overflow:visible}
 #storyBrowse,#storyReader{overflow:visible}
+
+
+/* Storytelling layout: read as one flowing, friendly Telugu story */
+.story-body{
+  display:block;
+  margin:12px 0 16px;
+  padding:15px 14px;
+  border-radius:18px;
+  background:#fffaf0;
+  color:#344f40;
+  font-family:"Noto Sans Telugu",sans-serif;
+  font-size:18px;
+  font-weight:500;
+  line-height:2;
+  white-space:normal;
+  text-align:left;
+}
+.story-body p{display:block;margin:0;padding:0;background:transparent}
+.story-body p span{display:none}
+.story-one-moral{margin-top:12px;padding:13px 14px;border-radius:17px;font-size:15px;line-height:1.8}
+.story-one-moral b{font-size:16px}
+.story-listen-actions{grid-template-columns:1fr 1fr;gap:9px}
+.story-listen-actions .story-voice{min-height:50px;font-size:15px}
+@media(max-width:360px){
+  .story-body{font-size:16px;line-height:1.9;padding:12px}
+  .story-one-moral{font-size:14px}
+  .story-listen-actions .story-voice{font-size:13px}
+}

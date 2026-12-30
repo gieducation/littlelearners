@@ -17,6 +17,7 @@ function openStoriesScreen(){
  reader.classList.add("hidden");
  browse.classList.remove("hidden");
  stories.classList.remove("hidden");
+ document.body.classList.add("stories-fullscreen");
  activeStoryCategory="all";
  document.querySelectorAll("#storyCategories [data-cat]").forEach(x=>x.classList.remove("active"));
  const allButton=document.querySelector(".story-all-button");
@@ -29,16 +30,19 @@ document.querySelectorAll(".nav button").forEach(b=>b.addEventListener("click",(
  const tab=b.dataset.tab;
  document.getElementById("dashboard").classList.add("hidden");
  if(tab==="home"){
+  document.body.classList.remove("stories-fullscreen");
   document.getElementById("storiesScreen").classList.add("hidden");
   document.getElementById("chooseScreen").classList.remove("hidden");
   window.scrollTo({top:0,behavior:"smooth"});
  }else if(tab==="stories"){
   openStoriesScreen();
  }else if(tab==="rhymes"){
+  document.body.classList.remove("stories-fullscreen");
   document.getElementById("storiesScreen").classList.add("hidden");
   document.getElementById("chooseScreen").classList.remove("hidden");
   showToast("తెలుగు, English పాటలు త్వరలో వస్తాయి! 🎵");
  }else if(tab==="myspace"){
+  document.body.classList.remove("stories-fullscreen");
   document.getElementById("storiesScreen").classList.add("hidden");
   document.getElementById("chooseScreen").classList.remove("hidden");
   showToast("నా బుల్లి ప్రపంచం త్వరలో సిద్ధమవుతుంది! 🌟");
@@ -113,6 +117,13 @@ function readStoryPartByPart(i,part){
   :"ఈ కథ మనకు ఒక మంచి విషయం నేర్పుతుంది. "+x[4];
  speakStoryPart(content,part==="moral"?"subbu":"suri",token);
 }
+document.getElementById("storiesHomeBack").addEventListener("click",()=>{
+ document.body.classList.remove("stories-fullscreen");
+ document.getElementById("storiesScreen").classList.add("hidden");
+ document.getElementById("chooseScreen").classList.remove("hidden");
+ document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.tab==="home"));
+ window.scrollTo({top:0,behavior:"smooth"});
+});
 document.getElementById("storyCategories").querySelectorAll("[data-cat]").forEach(b=>b.addEventListener("click",()=>{activeStoryCategory=b.dataset.cat;document.querySelectorAll("[data-cat]").forEach(x=>x.classList.toggle("active",x===b));renderStoryList();document.getElementById("storyListTitle").scrollIntoView({behavior:"smooth",block:"start"})}));
 document.querySelector(".story-all-button").addEventListener("click",()=>{activeStoryCategory="all";document.querySelectorAll("[data-cat]").forEach(x=>x.classList.toggle("active",x.classList.contains("story-all-button")));renderStoryList();document.getElementById("storyListTitle").scrollIntoView({behavior:"smooth",block:"start"})});
 renderStoryList();

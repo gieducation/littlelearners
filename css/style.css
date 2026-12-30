@@ -378,3 +378,35 @@
 .story-listen-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:14px 0}
 .story-listen-actions .story-voice{min-height:48px;font-size:14px;line-height:1.45}
 @media(max-width:360px){.story-all-button{font-size:15px}.story-listen-actions{gap:6px}.story-listen-actions .story-voice{font-size:12px;padding:9px 7px}}
+
+
+/* Playful story illustrations: colourful scenes built from each story's own symbol */
+.story-card{display:flex;align-items:center;gap:10px;min-height:112px;padding:10px}
+.story-card-art{position:relative;flex:0 0 76px;width:76px;height:76px;overflow:hidden;display:grid;place-items:center;border-radius:20px;background:linear-gradient(145deg,#fff0c8,#dff4ff);box-shadow:inset 0 -7px 0 #ffffff55}
+.story-card-art strong{position:relative;z-index:2;font-size:39px;font-weight:500;line-height:1;filter:drop-shadow(0 3px 2px #4564a322)}
+.story-card-art i{position:absolute;display:block;width:13px;height:13px;border-radius:50%;background:#fff9;top:10px;left:12px}
+.story-card-art i+ i{width:8px;height:8px;top:auto;left:auto;right:12px;bottom:13px}
+.story-card.fun-story-card .story-card-art{background:linear-gradient(145deg,#fff1bd,#ffcfb2)}
+.story-card.moral-story-card .story-card-art{background:linear-gradient(145deg,#e1f8dc,#b9e9ce)}
+.story-card.values-story-card .story-card-art{background:linear-gradient(145deg,#ffe5f0,#e8dcff)}
+.story-card.human-story-card .story-card-art{background:linear-gradient(145deg,#dff1ff,#d9e5ff)}
+.story-card-copy{min-width:0;display:flex;flex-direction:column;gap:5px}
+.story-card-copy b{font-size:15px;line-height:1.5;color:#174b35}
+.story-card-copy small{font-size:11px;color:#728579}
+.story-visual{position:relative;height:clamp(170px,42vw,230px);overflow:hidden;display:grid;place-items:center;border-radius:22px;margin:8px 0 13px;background:linear-gradient(145deg,#dff3ff,#fff0cf 65%,#fce3ef)}
+.story-visual.fun-visual{background:linear-gradient(145deg,#fff0b9,#ffd8bb 60%,#e8f6ff)}
+.story-visual.moral-visual{background:linear-gradient(145deg,#e3f8df,#c7efd8 60%,#e2f4ff)}
+.story-visual.values-visual{background:linear-gradient(145deg,#ffe5f1,#e8ddff 60%,#e1f5ff)}
+.story-visual.human-visual{background:linear-gradient(145deg,#e0f1ff,#dce5ff 60%,#fff0d4)}
+.visual-sun{position:absolute;width:42px;height:42px;border-radius:50%;background:#ffcf58;top:18px;right:23px;box-shadow:0 0 0 9px #ffdb6940}
+.visual-cloud{position:absolute;width:66px;height:20px;border-radius:30px;background:#fff9;top:48px;left:16px}
+.visual-cloud:before,.visual-cloud:after{content:"";position:absolute;background:inherit;border-radius:50%;width:26px;height:26px;top:-12px}
+.visual-cloud:before{left:10px}.visual-cloud:after{right:9px;top:-8px}
+.visual-cloud.cloud-b{top:88px;left:auto;right:12%;transform:scale(.7)}
+.visual-ground{position:absolute;bottom:-30px;left:-4%;width:108%;height:74px;border-radius:50% 50% 0 0;background:#9ed9a5}
+.visual-main{position:relative;z-index:2;display:grid;place-items:center;width:116px;height:116px;border-radius:36px;background:#ffffffd9;border:4px solid #fff;box-shadow:0 12px 25px #375c4b20;font-size:76px;line-height:1}
+.visual-spark{position:absolute;z-index:2;color:#e8a92e;font-size:25px}
+.spark-a{left:20%;top:30%}.spark-b{right:20%;bottom:24%}
+.story-body p{display:flex;align-items:flex-start;gap:9px;margin:0 0 9px;padding:9px 10px;border-radius:13px;background:#f8fbf8}
+.story-body p span{flex:0 0 23px;width:23px;height:23px;display:grid;place-items:center;border-radius:50%;background:#e3f3e7;color:#247047;font-size:11px;font-weight:900}
+@media(max-width:360px){.story-card{gap:7px;padding:8px;min-height:100px}.story-card-art{flex-basis:62px;width:62px;height:66px}.story-card-art strong{font-size:33px}.story-card-copy b{font-size:13px}.story-visual{height:165px}}

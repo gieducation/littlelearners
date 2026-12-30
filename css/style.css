@@ -361,3 +361,10 @@
 .story-insight b,.story-good b,.story-care b,.story-question b{font-size:17px}
 .story-voice{font-size:14px;padding:10px 13px;border-radius:16px}
 @media(max-width:360px){.stories-friends{grid-template-columns:65px 1fr 65px}.story-art{height:88px}.story-centre h2{font-size:17px}.story-centre p{font-size:11px}.story-category{min-height:126px}.story-category b{font-size:15px}.story-category small{font-size:11px}.story-card b{font-size:13px}}
+
+
+/* Home dialogue: larger Telugu text and speaker-only controls */
+.talk-bubble span{font-size:clamp(12px,3.2vw,15px);line-height:1.55;min-height:0;font-weight:700}
+.voice-play{width:40px;height:40px;min-height:40px;padding:0;margin-top:7px;display:inline-flex;align-items:center;justify-content:center;border-radius:50%;gap:0}
+.voice-play svg{width:23px;height:23px}
+@media(max-height:680px){.talk-bubble span{font-size:12px;line-height:1.45;min-height:0}.voice-play{width:35px;height:35px;min-height:35px;margin-top:5px}.voice-play svg{width:20px;height:20px}}

@@ -1,0 +1,70 @@
+
+const play=[["🌈","Let’s Explore","రంగులు, ఆకారాలు, బొమ్మలు","#fff0d5"],["🔤","Letter Fun","అక్షరాలతో ఆటలు","#e9efff"],["🔢","Number Fun","సంఖ్యలు నేర్చుకుందాం","#e6f7ed"],["🐘","Picture World","బొమ్మలు చూద్దాం","#ffebed"],["✍️","Little Fingers","గీతలు గీయడం","#f0eaff"],["🎵","Rhymes & Stories","పాటలు, కథలు","#e4f5fa"]];
+const nursery=[["🔠","English Alphabet","A B C నేర్చుకుందాం","#e9efff"],["అ","తెలుగు అక్షరాలు","అ ఆ ఇ ఈ","#fff0d5"],["✏️","Writing Practice","రాయడం సాధన","#f0eaff"],["🔢","Numbers & Counting","లెక్కలు నేర్చుకుందాం","#e6f7ed"],["🐦","Words & Pictures","పదాలు, బొమ్మలు","#e4f5fa"],["🎠","Play & Stories","ఆటలు, కథలు","#ffebed"]];
+const grid=document.getElementById("activities"),toast=document.getElementById("toast");let current="play",timer;
+function showToast(msg){toast.textContent=msg;toast.classList.add("show");clearTimeout(timer);timer=setTimeout(()=>toast.classList.remove("show"),1900)}
+function render(){const items=current==="play"?play:nursery;grid.innerHTML=items.map(([ico,title,sub,color])=>'<button class="tile" style="--tile:'+color+'"><span class="ico">'+ico+'</span><b>'+title+'</b><small>'+sub+'</small></button>').join("");document.getElementById("dashTitle").textContent=current==="play"?"Playkids ప్రపంచం":"Nursery ప్రపంచం";grid.querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>showToast("త్వరలో మనం ఈ ఆట ఆడుకుందాం! 🎈")))} function openDashboard(level){current=level;render();document.getElementById("chooseScreen").classList.add("hidden");document.getElementById("dashboard").classList.remove("hidden");window.scrollTo({top:0,behavior:"smooth"})}
+document.querySelectorAll(".level").forEach(b=>b.addEventListener("click",()=>openDashboard(b.dataset.level))); document.getElementById("switchLevel").addEventListener("click",()=>{document.getElementById("dashboard").classList.add("hidden");document.getElementById("chooseScreen").classList.remove("hidden");window.scrollTo({top:0,behavior:"smooth"})});
+document.querySelectorAll(".nav button").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".nav button").forEach(x=>x.classList.toggle("active",x===b));const tab=b.dataset.tab;document.getElementById("dashboard").classList.add("hidden");document.getElementById("storiesScreen").classList.add("hidden");if(tab==="home"){document.getElementById("chooseScreen").classList.remove("hidden");window.scrollTo({top:0,behavior:"smooth"});}else if(tab==="stories"){document.getElementById("chooseScreen").classList.add("hidden");document.getElementById("storiesScreen").classList.remove("hidden");window.scrollTo({top:0,behavior:"smooth"});}else if(tab==="rhymes"){document.getElementById("chooseScreen").classList.remove("hidden");showToast("తెలుగు, English పాటలు త్వరలో వస్తాయి! 🎵");}else if(tab==="myspace"){document.getElementById("chooseScreen").classList.remove("hidden");showToast("నా బుల్లి ప్రపంచం త్వరలో సిద్ధమవుతుంది! 🌟");}}));
+let appMuted=false, deferredInstall=null;
+
+/* Seven-day Telugu welcome cycle. Suri speaks first; Subbu follows automatically. */
+const weeklyDialogues=[
+ {day:"సోమవారం",suri:"హాయ్ చిన్నారులూ! కొత్త వారం వచ్చేసింది. ఈ రోజు కొత్త విషయాలు నేర్చుకోవడానికి సిద్ధమా?",subbu:"యే! నేను సిద్ధం! రండి ఫ్రెండ్స్… ఆనందంగా ఆడుకుందాం, నేర్చుకుందాం!"},
+ {day:"మంగళవారం",suri:"చిన్నారులూ! మన చుట్టూ ఎన్ని రంగులు చూశారా? ఎరుపు, పసుపు, ఆకుపచ్చ… మీకు ఏ రంగు ఇష్టం?",subbu:"నాకు అన్ని రంగులూ ఇష్టమే! రండి… రంగుల బొమ్మలతో ఆడుకుందాం!"},
+ {day:"బుధవారం",suri:"హలో పిల్లలూ! ఈ రోజు మనం అక్షరాలతో స్నేహం చేద్దామా? అ… ఆ… ఇ… ఈ…",subbu:"నేను కూడా చెబుతాను! అక్షరాలు పలుకుదాం, కొత్త పదాలు తెలుసుకుందాం!"},
+ {day:"గురువారం",suri:"చిన్నారులూ! ఒకటి, రెండు, మూడు… మనం కలిసి లెక్కపెడదామా?",subbu:"తప్పకుండా! వేళ్లతో లెక్కపెడదాం. ఆటల్లో సంఖ్యలు నేర్చుకుందాం!"},
+ {day:"శుక్రవారం",suri:"హాయ్ పిల్లలూ! ఈ రోజు చక్కని పాటలు పాడుదామా? మంచి కథలు విందామా?",subbu:"వావ్! నాకు కథలంటే చాలా ఇష్టం. రండి… పాటలతో సందడి చేద్దాం!"},
+ {day:"శనివారం",suri:"హలో చిన్నారులూ! ఈ రోజు బొమ్మలు, ఆకారాలు, సరదా ఆటలతో ఆడుకుందామా?",subbu:"నేను రెడీ! ఆడుతూ కొత్త విషయాలు తెలుసుకుందాం. భలే సరదాగా ఉంటుంది!"},
+ {day:"ఆదివారం",suri:"శుభోదయం చిన్నారులూ! ఈ రోజు మనం మంచి మాటలు తెలుసుకుందాం. అందరితో ప్రేమగా, మంచిగా ఉందాం!",subbu:"అవును! నవ్వుతూ ఉండాలి, అందరికీ సహాయం చేయాలి. అందరికీ ఆనందం పంచాలి!"}
+];
+const dayIndex=(new Date().getDay()+6)%7;const todayDialogue=weeklyDialogues[dayIndex];
+document.getElementById("suriDialogue").textContent=todayDialogue.suri;
+document.getElementById("subbuDialogue").textContent=todayDialogue.subbu;
+const dayChip=document.createElement("span");dayChip.className="day-chip";dayChip.textContent="☀️ ఈ రోజు: "+todayDialogue.day;document.querySelector(".welcome-copy").appendChild(dayChip);
+let voiceRun=0;
+function makeTeluguUtterance(message,onDone){const u=new SpeechSynthesisUtterance(message);u.lang="te-IN";u.rate=.88;u.pitch=1.08;const telugu=window.speechSynthesis.getVoices().find(v=>/^te[-_]/i.test(v.lang));if(telugu)u.voice=telugu;if(onDone)u.onend=onDone;return u}
+function speakDialogue(role){if(appMuted){showToast("ముందుగా Speaker ఆన్ చేయండి 🔊");return}if(!("speechSynthesis" in window)){showToast("ఈ బ్రౌజర్‌లో voice అందుబాటులో లేదు");return}const run=++voiceRun;window.speechSynthesis.cancel();if(role==="suri"){const first=makeTeluguUtterance(todayDialogue.suri,()=>{if(run!==voiceRun||appMuted)return;const pause=setTimeout(()=>{if(run===voiceRun&&!appMuted)window.speechSynthesis.speak(makeTeluguUtterance(todayDialogue.subbu));},450);});window.speechSynthesis.speak(first)}else{window.speechSynthesis.speak(makeTeluguUtterance(todayDialogue.subbu))}}
+document.querySelectorAll(".voice-play").forEach(b=>b.addEventListener("click",()=>speakDialogue(b.dataset.role)));
+
+
+/* 39 original, gentle Telugu stories for little learners */
+const littleStories=window.littleStories;
+const storyCategories=window.storyCategories;
+
+let activeStoryCategory=null,activeStory=null;
+function renderStoryList(){
+ const list=document.getElementById("storyList");
+ const data=activeStoryCategory?littleStories.map((x,i)=>({x,i})).filter(({x})=>x[0]===activeStoryCategory):[];
+ document.getElementById("storyListTitle").textContent=activeStoryCategory?storyCategories[activeStoryCategory]:"మీకు నచ్చిన కథల విభాగాన్ని ఎంచుకోండి";
+ list.innerHTML=data.map(({x,i})=>'<button class="story-card" data-story="'+i+'"><span class="story-no">కథ '+String(i+1).padStart(2,"0")+'</span><span class="story-emoji">'+x[1]+'</span><b>'+x[2]+'</b><small>'+storyCategories[x[0]]+'</small></button>').join("");
+ list.querySelectorAll("[data-story]").forEach(b=>b.addEventListener("click",()=>openStory(Number(b.dataset.story))));
+}
+function openStory(i){
+ activeStory=i;const x=littleStories[i];document.getElementById("storyBrowse").classList.add("hidden");const reader=document.getElementById("storyReader");reader.classList.remove("hidden");
+ reader.innerHTML='<button class="story-back" id="storyBack">← కథలన్నీ</button><div class="story-reader"><span class="story-tag">కథ '+(i+1)+' · '+storyCategories[x[0]]+'</span><div class="story-illustration">'+x[1]+'</div><h2>'+x[2]+'</h2><div class="story-voice-row"><button class="story-voice" id="storySuri">🔊 సూరితో వినండి</button><button class="story-voice subbu-voice" id="storySubbu">🔊 సుబ్బుతో వినండి</button></div><div class="story-body">'+x[3]+'</div><div class="story-insight"><b>🌟 కథలో నీతి</b>'+x[4]+'</div><div class="story-insight"><b>🌱 మనం నేర్చుకోవలసినవి</b>'+x[5]+'</div><div class="story-goodbad"><div class="story-good"><b>👍 మంచి పనులు</b><br>'+x[6]+'</div><div class="story-care"><b>⚠️ జాగ్రత్తపడాల్సినవి</b><br>'+x[7]+'</div></div><div class="story-question"><b>🤔 సూరి అడిగే చిన్న ప్రశ్న</b><br>'+x[8]+'<button id="storyAnswer">సుబ్బూ, సమాధానం చెప్పు!</button></div></div>';
+ document.getElementById("storyBack").addEventListener("click",closeStory);document.getElementById("storySuri").addEventListener("click",()=>readStory(i,"suri"));document.getElementById("storySubbu").addEventListener("click",()=>readStory(i,"subbu"));document.getElementById("storyAnswer").addEventListener("click",()=>{showToast("చాలా బాగుంది చిన్నారులూ! కలిసి ఆలోచిద్దాం 🌟");readStory(i,"subbu",true)});window.scrollTo({top:0,behavior:"smooth"});
+}
+function closeStory(){stopStoryVoice();document.getElementById("storyReader").classList.add("hidden");document.getElementById("storyBrowse").classList.remove("hidden");window.scrollTo({top:0,behavior:"smooth"})}
+let storyVoiceToken=0;
+function stopStoryVoice(){storyVoiceToken++;if("speechSynthesis" in window)window.speechSynthesis.cancel()}
+function speakStoryPart(text,role,token,done){if(token!==storyVoiceToken||appMuted)return;const u=new SpeechSynthesisUtterance(text);u.lang="te-IN";u.rate=role==="suri"?.87:.92;u.pitch=role==="suri"?1.08:1.16;const v=window.speechSynthesis.getVoices().find(v=>/^te[-_]/i.test(v.lang));if(v)u.voice=v;u.onend=()=>{if(token===storyVoiceToken&&done)done()};window.speechSynthesis.speak(u)}
+function readStory(i,role,answerOnly=false){
+ if(appMuted){showToast("ముందుగా Speaker ఆన్ చేయండి 🔊");return}if(!("speechSynthesis" in window)){showToast("ఈ ఫోన్‌లో voice అందుబాటులో లేదు");return}
+ stopStoryVoice();const token=storyVoiceToken,x=littleStories[i];
+ const storyIntro=role==="suri"?"హాయ్ చిన్నారులూ! నేను సూరిని. ఈ రోజు మనం ఒక చక్కని కథ విందాం. కథ విన్నాక మనం ఏం నేర్చుకున్నామో కలిసి తెలుసుకుందాం.": "హాయ్ ఫ్రెండ్స్! నేను సుబ్బుని. కథలోని పాత్రలతో కలిసి సరదాగా ప్రయాణం చేద్దాం!";
+ const text=answerOnly?("చిన్నారులూ, ఆలోచించి చెప్పండి. "+x[8]):(x[2]+". "+x[3]+". కథలో నీతి. "+x[4]+". మనం నేర్చుకోవలసినవి. "+x[5]+". మంచి పనులు. "+x[6]+". జాగ్రత్త. "+x[7]+".");
+ if(role==="suri")speakStoryPart(storyIntro,"suri",token,()=>speakStoryPart(text,"suri",token));else speakStoryPart(storyIntro+" "+text,"subbu",token);
+}
+document.getElementById("storyCategories").querySelectorAll("[data-cat]").forEach(b=>b.addEventListener("click",()=>{activeStoryCategory=b.dataset.cat;renderStoryList()}));
+renderStoryList();
+
+function updateOnline(){const el=document.getElementById("onlineStatus");const online=navigator.onLine;el.innerHTML=online?'<svg viewBox="0 0 24 24"><path d="M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0M12 20h.01"/></svg>':'<svg viewBox="0 0 24 24"><path d="M3 3 21 21M5 12.5a10 10 0 0 1 7-2.8M8.5 16a5 5 0 0 1 7 0"/></svg>';el.classList.toggle("offline",!online);el.title=online?"Online":"Offline";el.setAttribute("aria-label",el.title)}
+window.addEventListener("online",updateOnline);window.addEventListener("offline",updateOnline);updateOnline();
+window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferredInstall=e;document.getElementById("installBtn").classList.remove("hidden")});
+window.addEventListener("appinstalled",()=>{deferredInstall=null;document.getElementById("installBtn").classList.add("hidden");showToast("యాప్ ఇన్‌స్టాల్ అయింది! 🎉")});
+document.getElementById("installBtn").addEventListener("click",async()=>{if(deferredInstall){deferredInstall.prompt();await deferredInstall.userChoice;deferredInstall=null}else showToast("బ్రౌజర్ మెనూలో Add to Home screen ఎంచుకోండి")});
+if(window.matchMedia("(display-mode: standalone)").matches||navigator.standalone)document.getElementById("installBtn").classList.add("hidden");
+document.getElementById("soundBtn").addEventListener("click",()=>{appMuted=!appMuted;if(appMuted&&"speechSynthesis" in window){voiceRun++;window.speechSynthesis.cancel();stopStoryVoice();}const b=document.getElementById("soundBtn");b.innerHTML=appMuted?'<svg viewBox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4zM16 9l5 6m0-6-5 6"/></svg>':'<svg viewBox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4zM15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>';b.classList.toggle("muted",appMuted);showToast(appMuted?"శబ్దం ఆఫ్‌లో ఉంది":"శబ్దం ఆన్‌లో ఉంది 🔊")});
+const brandModal=document.getElementById("brandModal");document.getElementById("signatureBtn").addEventListener("click",()=>brandModal.classList.remove("hidden"));document.getElementById("closeBrand").addEventListener("click",()=>brandModal.classList.add("hidden"));brandModal.addEventListener("click",e=>{if(e.target===brandModal)brandModal.classList.add("hidden")});document.addEventListener("keydown",e=>{if(e.key==="Escape")brandModal.classList.add("hidden")});
+render();

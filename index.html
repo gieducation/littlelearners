@@ -282,9 +282,9 @@
 
 /* Precise half-image crop: left Suri and right Subbu from the shared artwork */
 .friend-art{isolation:isolate}
-.friend-art img{width:200%;height:100%;object-fit:fill;max-width:none;display:block}
-.suri-side .friend-art img{left:0;right:auto;object-position:left center}
-.subbu-side .friend-art img{right:0;left:auto;object-position:right center}
+.friend-art img{width:200%;height:100%;object-fit:contain;object-position:center center;max-width:none;display:block}
+.suri-side .friend-art img{left:0;right:auto;object-position:center center}
+.subbu-side .friend-art img{right:0;left:auto;object-position:center center}
 /* Daily dialogue readability */
 .talk-bubble span{font-size:clamp(10px,2.8vw,13px);line-height:1.55;min-height:42px}
 .talk-bubble b{font-size:clamp(13px,3vw,15px)}

@@ -44,7 +44,7 @@ document.querySelectorAll(".nav button").forEach(b=>b.addEventListener("click",(
   openStoriesScreen();
  }else if(tab==="rhymes"){
   document.body.classList.remove("stories-fullscreen");
-  openRhymesScreen();
+  window.openRhymesScreen();
  }else if(tab==="myspace"){
   document.body.classList.remove("stories-fullscreen");
   document.getElementById("storiesScreen").classList.add("hidden");
@@ -53,6 +53,7 @@ document.querySelectorAll(".nav button").forEach(b=>b.addEventListener("click",(
  }
 }));
 let appMuted=false, deferredInstall=null;
+window.isAppMuted=()=>appMuted;
 
 /* Seven-day Telugu welcome cycle. Each speaker button plays only that speaker's full dialogue. */
 const weeklyDialogues=[

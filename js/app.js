@@ -52,8 +52,9 @@ document.querySelectorAll(".nav button").forEach(b=>b.addEventListener("click",(
   document.body.classList.remove("stories-fullscreen","rhymes-fullscreen");
   document.getElementById("storiesScreen").classList.add("hidden");
   document.getElementById("rhymesScreen").classList.add("hidden");
-  document.getElementById("chooseScreen").classList.remove("hidden");
-  showToast("నా బుల్లి ప్రపంచం త్వరలో సిద్ధమవుతుంది! 🌟");
+  document.getElementById("chooseScreen").classList.add("hidden");
+  document.getElementById("mySpaceScreen").classList.remove("hidden");
+  window.openMySpaceScreen();
  }
 }));
 let appMuted=false, deferredInstall=null;

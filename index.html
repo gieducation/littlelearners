@@ -104,6 +104,39 @@
 /* Larger, clear Telugu bottom ribbon */
 .footer{padding:9px 8px calc(9px + env(safe-area-inset-bottom))}.nav{grid-template-columns:repeat(4,minmax(0,1fr));gap:3px;align-items:stretch}.nav button{min-width:0;min-height:53px;padding:5px 1px 4px;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-family:"Noto Sans Telugu",sans-serif;font-size:clamp(10px,2.8vw,12px);font-weight:700;line-height:1.25;white-space:nowrap;letter-spacing:0}.nav button span{height:27px;width:100%;display:grid;place-items:center;margin:0}.nav svg{width:25px;height:25px;stroke-width:1.9}.nav button.active{background:#eaf6ee;color:#146b42}.nav button.active span{transform:translateY(-1px)}
 @media(max-width:360px){.nav button{font-size:9px}.nav svg{width:23px;height:23px}.nav button span{height:25px}}
+
+/* Keep the welcome content neatly fitted between the fixed header and bottom ribbon */
+@media(max-height:900px){
+  body:has(#chooseScreen:not(.hidden)){overflow:hidden}
+  .app{height:100dvh;min-height:0;padding:0 12px calc(104px + env(safe-area-inset-bottom));display:flex;flex-direction:column;overflow:hidden}
+  #chooseScreen:not(.hidden){display:flex;flex:1;min-height:0;flex-direction:column}
+  .welcome-scene{flex:1;min-height:0;margin:6px 0 0;padding:clamp(8px,1.5vh,14px) 10px;display:flex;flex-direction:column;justify-content:space-between}
+  .welcome-copy{flex:none}
+  .talk-row{flex:none;margin-top:clamp(5px,1vh,9px)}
+  .talk-bubble{min-height:0}
+  .character-stage{flex:1;min-height:68px;height:auto;margin:0}
+  .welcome-friends{height:100%;max-height:clamp(92px,19vh,170px);width:min(100%,245px)}
+  .school-building{height:clamp(48px,8vh,68px);bottom:5px}
+  .choose-title{flex:none;margin:clamp(4px,1vh,8px) 3px}
+  .levels{flex:none;gap:8px}
+  .level{min-height:clamp(82px,12vh,104px);padding:7px 5px 9px}
+  .level-art{font-size:clamp(16px,2.8vh,21px);margin-bottom:1px}
+  .level b{font-size:clamp(15px,2.5vh,18px)}
+  .level strong{font-size:clamp(10px,1.8vh,12px)}
+  .level small{font-size:9px;margin-top:2px}
+  .little-message{flex:none;margin:clamp(4px,1vh,8px) 0 0;font-size:10px}
+}
+@media(max-height:620px){
+  .welcome-scene{padding:6px 8px}
+  .talk-bubble{padding:5px 7px}
+  .talk-bubble span{min-height:0;font-size:8px}
+  .voice-play{padding:2px 6px;font-size:8px}
+  .character-stage{min-height:55px}
+  .welcome-friends{max-height:clamp(68px,14vh,88px)}
+  .level{min-height:72px}
+  .level small{display:none}
+}
+
 </style>
 </head>
 <body>

@@ -540,3 +540,6 @@ body.rhymes-fullscreen #rhymesScreen{position:fixed;inset:0;z-index:31;display:b
 .classic-note{padding:15px;border-radius:17px;background:#fff8e8;color:#72552d;text-align:left;font-size:15px;line-height:1.9}
 @media(min-width:600px){.rhyme-categories{grid-template-columns:repeat(4,1fr)}.rhyme-list{grid-template-columns:repeat(3,1fr)}.rhyme-reader{max-width:720px;margin:0 auto;padding:24px}}
 @media(max-width:360px){.rhyme-categories{gap:8px}.rhyme-category{min-height:119px}.rhyme-category b{font-size:14px}.rhyme-list{gap:7px}.rhyme-card{padding:8px;gap:7px}.rhyme-card-art{flex-basis:43px;width:43px;height:46px;font-size:25px}.rhyme-card-copy b{font-size:12px}.rhyme-lyrics{font-size:17px;line-height:1.9;padding:13px 9px}}
+
+.rhyme-all-button{width:100%;margin:11px 0 4px;padding:13px 16px;border:2px solid #cce8d4;border-radius:18px;background:#f0fbf2;color:#17613d;font:900 17px "Noto Sans Telugu",sans-serif;box-shadow:0 4px 0 #dceee0}
+.rhyme-all-button:active{transform:scale(.99)}

@@ -74,12 +74,26 @@ const weeklyDialogues=[
 const dayIndex=(new Date().getDay()+6)%7;
 const todayDialogue=weeklyDialogues[dayIndex];
 let voiceRun=0;
-function makeTeluguUtterance(message){
+
+// Shared character voice: prefer an available male-labelled voice and use a lower pitch for Suri/Subbu.
+window.createLittleLearnerUtterance=function(message,role,lang,rate){
  const u=new SpeechSynthesisUtterance(message);
- u.lang="te-IN";u.rate=.88;u.pitch=1.08;
- const telugu=window.speechSynthesis.getVoices().find(v=>/^te[-_]/i.test(v.lang));
- if(telugu)u.voice=telugu;
+ const targetLang=lang||"te-IN";
+ u.lang=targetLang;
+ u.rate=rate==null?.88:rate;
+ u.pitch=role==="suri"?.82:.92;
+ const voices=window.speechSynthesis.getVoices();
+ const langPrefix=targetLang.split("-")[0].toLowerCase();
+ const candidates=voices.filter(v=>v.lang&&v.lang.toLowerCase().startsWith(langPrefix));
+ const maleName=/\b(male|man|boy|david|ravi|arjun|hemant|amit|daniel|alex|mark|guy)\b/i;
+ const male=candidates.find(v=>v.gender==="male"||maleName.test(v.name||""));
+ const selected=male||candidates[0];
+ if(selected)u.voice=selected;
  return u;
+};
+
+function makeTeluguUtterance(message){
+ return window.createLittleLearnerUtterance(message,"suri","te-IN",.88);
 }
 function speakDialogue(role){
  if(appMuted){showToast("ముందుగా Speaker ఆన్ చేయండి 🔊");return}
@@ -121,19 +135,11 @@ let storyVoiceToken=0;
 let storySpeechRate=1;
 function cycleStorySpeed(){storySpeechRate=storySpeechRate===1?.8:storySpeechRate===.8?.5:1;const button=document.getElementById("storySpeedButton");if(button)button.textContent="⏩ వేగం "+storySpeechRate+"×"}
 function stopStoryVoice(){storyVoiceToken++;if("speechSynthesis" in window)window.speechSynthesis.cancel()}
-function speakStoryPart(text,role,token,done){if(token!==storyVoiceToken||appMuted)return;const u=new SpeechSynthesisUtterance(text);u.lang="te-IN";u.rate=storySpeechRate;u.pitch=role==="suri"?1.08:1.16;const v=window.speechSynthesis.getVoices().find(v=>/^te[-_]/i.test(v.lang));if(v)u.voice=v;u.onend=()=>{if(token===storyVoiceToken&&done)done()};window.speechSynthesis.speak(u)}
-function readStoryPartByPart(i,part){
- if(appMuted){showToast("ముందుగా Speaker ఆన్ చేయండి 🔊");return}
- if(!("speechSynthesis" in window)){showToast("ఈ ఫోన్‌లో voice అందుబాటులో లేదు");return}
- stopStoryVoice();const token=storyVoiceToken,x=littleStories[i];
- const narrator=i%2===0?"suri":"subbu";
- const name=narrator==="suri"?"సూరి":"సుబ్బు";
- const moralNarrator=narrator==="suri"?"subbu":"suri";
- const moralName=moralNarrator==="suri"?"సూరి":"సుబ్బు";
- const content=part==="story"
-  ?"నమస్తే చిన్నారులూ! నేను "+name+". రండి, మీకు ఒక చక్కని కథ చెబుతాను. "+x[2]+". "+x[3]+" కథ అయిపోయింది. మీకు కథ నచ్చిందా చిన్నారులూ?"
-  :"హాయ్ చిన్నారులూ! నేను "+moralName+". ఈ కథ మనకు ఒక మంచి విషయం నేర్పుతుంది. "+x[4];
- speakStoryPart(content,part==="moral"?moralNarrator:narrator,token);
+function speakStoryPart(text,role,token,done){
+ if(token!==storyVoiceToken||appMuted)return;
+ const u=window.createLittleLearnerUtterance(text,role,"te-IN",storySpeechRate);
+ u.onend=()=>{if(token===storyVoiceToken&&done)done()};
+ window.speechSynthesis.speak(u);
 }
 document.getElementById("storiesHomeBack").addEventListener("click",()=>{
  document.body.classList.remove("stories-fullscreen");

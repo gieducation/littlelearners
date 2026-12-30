@@ -410,3 +410,17 @@
 .story-body p{display:flex;align-items:flex-start;gap:9px;margin:0 0 9px;padding:9px 10px;border-radius:13px;background:#f8fbf8}
 .story-body p span{flex:0 0 23px;width:23px;height:23px;display:grid;place-items:center;border-radius:50%;background:#e3f3e7;color:#247047;font-size:11px;font-weight:900}
 @media(max-width:360px){.story-card{gap:7px;padding:8px;min-height:100px}.story-card-art{flex-basis:62px;width:62px;height:66px}.story-card-art strong{font-size:33px}.story-card-copy b{font-size:13px}.story-visual{height:165px}}
+
+
+/* Allow the Stories screen to scroll on short mobile viewports.
+   The welcome screen stays compact, but the full story catalogue and reader need page scrolling. */
+body:has(#storiesScreen:not(.hidden)){overflow-y:auto;overflow-x:hidden}
+.app:has(#storiesScreen:not(.hidden)){
+  height:auto;
+  min-height:100dvh;
+  display:block;
+  overflow:visible;
+  padding-bottom:calc(112px + env(safe-area-inset-bottom));
+}
+#storiesScreen:not(.hidden){display:block;min-height:0;overflow:visible}
+#storyBrowse,#storyReader{overflow:visible}

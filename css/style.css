@@ -592,3 +592,31 @@ body.rhymes-fullscreen #rhymesScreen{position:fixed;inset:0;z-index:31;display:b
 .myspace-empty{padding:15px;border-radius:16px;background:#f4faf5;color:#557361;font-size:13px;line-height:1.7}
 @media(min-width:600px){.myspace-big-grid{grid-template-columns:repeat(3,1fr)}.myspace-panel{padding:22px}.myspace-screen{max-width:850px;margin:0 auto}}
 @media(max-width:360px){.myspace-big-card{min-height:128px;padding:11px 9px}.myspace-big-card>span{font-size:33px}.myspace-big-card b{font-size:14px}.myspace-profile-actions button{font-size:11px}.myspace-avatar{width:65px;height:65px;flex-basis:65px;font-size:40px}}
+
+/* Refreshed Songs & Rhymes experience */
+.rhymes-hero{margin:10px 0 18px;padding:17px 14px 13px;border-radius:26px;background:linear-gradient(130deg,#fff0cf 0%,#e6f5ff 52%,#fce7f2 100%);border:1px solid #fff;box-shadow:0 9px 22px #254b3210}
+.rhymes-friends{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.rhymes-friends>span{width:54px;height:54px;flex:0 0 54px;display:grid;place-items:center;border-radius:19px;background:#ffffffb8;font-size:32px}
+.rhymes-friends h2{margin:0;color:#174b35;font-size:clamp(21px,5.5vw,27px);line-height:1.5}
+.rhymes-friends p{margin:3px 0 0;color:#4b6b5a;font-size:12px;line-height:1.7}
+.rhymes-hero-chips{display:flex;justify-content:center;gap:7px;flex-wrap:wrap;margin-top:13px}
+.rhymes-hero-chips span{padding:6px 10px;border-radius:18px;background:#ffffffbd;color:#315d42;font:800 11px "Noto Sans Telugu",sans-serif}
+.rhyme-categories{gap:13px}
+.rhyme-category{min-height:151px;padding:15px 11px;border-radius:24px;box-shadow:0 5px 0 #dce8de,0 10px 20px #173d2810;transition:transform .15s ease}
+.rhyme-category:active,.rhyme-card:active{transform:scale(.98)}
+.rhyme-category>span{width:65px;height:65px;display:grid;place-items:center;border-radius:21px;background:#ffffffa8;font-size:40px}
+.rhyme-category b{font-size:clamp(16px,4.1vw,19px)}
+.rhyme-list{grid-template-columns:1fr;gap:10px}
+.rhyme-card{min-height:86px;padding:12px 13px;border-radius:21px;box-shadow:0 5px 14px #173d280b}
+.rhyme-card-art{flex-basis:60px;width:60px;height:60px;border-radius:19px;font-size:34px}
+.rhyme-card-copy b{font-size:15px}
+.rhyme-card-copy small{font-size:11px}
+.rhyme-reader{padding:20px 15px 23px;border-radius:27px;background:linear-gradient(180deg,#fff 0%,#fbfffc 100%)}
+.rhyme-big-icon{width:116px;height:116px;border-radius:34px;font-size:72px;box-shadow:0 8px 22px #1c53320d}
+.rhyme-lyrics{margin-top:12px;padding:20px 15px;border:1px solid #f2e9d5;border-radius:22px;background:linear-gradient(145deg,#fffaf0,#f4fbff);font-size:clamp(19px,5vw,23px);line-height:2.05}
+.rhyme-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.rhyme-play,.rhyme-speed{min-height:54px;border-radius:18px;font-size:15px}
+.classic-audio-note{margin-top:12px;padding:13px;border-radius:16px;background:#f2f7ff;color:#4c6684;font:700 13px/1.7 "Noto Sans Telugu",sans-serif}
+.classic-note{font-size:14px}
+@media(min-width:600px){.rhyme-list{grid-template-columns:repeat(2,minmax(0,1fr))}.rhyme-categories{grid-template-columns:repeat(4,1fr)}}
+@media(max-width:360px){.rhyme-category{min-height:137px}.rhyme-category>span{width:55px;height:55px;font-size:34px}.rhyme-card-art{flex-basis:53px;width:53px;height:53px}.rhyme-card-copy b{font-size:14px}.rhyme-actions{grid-template-columns:1fr}}

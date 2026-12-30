@@ -37,7 +37,7 @@ function renderStoryList(){
  const list=document.getElementById("storyList");
  const data=activeStoryCategory?littleStories.map((x,i)=>({x,i})).filter(({x})=>x[0]===activeStoryCategory):[];
  document.getElementById("storyListTitle").textContent=activeStoryCategory?storyCategories[activeStoryCategory]:"మీకు నచ్చిన కథల విభాగాన్ని ఎంచుకోండి";
- list.innerHTML=data.map(({x,i})=>'<button class="story-card" data-story="'+i+'"><span class="story-no">కథ '+String(i+1).padStart(2,"0")+'</span><span class="story-emoji">'+x[1]+'</span><b>'+x[2]+'</b><small>'+storyCategories[x[0]]+'</small></button>').join("");
+ list.innerHTML=data.map(({x,i})=>'<button class="story-card" data-story="'+i+'"><span class="story-emoji">'+x[1]+'</span><b>'+x[2]+'</b><small>'+storyCategories[x[0]]+'</small></button>').join("");
  list.querySelectorAll("[data-story]").forEach(b=>b.addEventListener("click",()=>openStory(Number(b.dataset.story))));
 }
 function openStory(i){

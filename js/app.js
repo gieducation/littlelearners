@@ -33,8 +33,9 @@ function speakDialogue(role){
  if(!("speechSynthesis" in window)){showToast("ఈ బ్రౌజర్‌లో voice అందుబాటులో లేదు");return}
  voiceRun++;
  window.speechSynthesis.cancel();
- const message=role==="suri"?todayDialogue.suri:todayDialogue.subbu;
- window.speechSynthesis.speak(makeTeluguUtterance(message));
+ const intro=role==="suri"?"నమస్తే చిన్నారులూ! నేను సూరి. ":"రండి అల్లరి పిడుగులూ! నేను సుబ్బు. ";
+ const dialogue=role==="suri"?todayDialogue.suri:todayDialogue.subbu;
+ window.speechSynthesis.speak(makeTeluguUtterance(intro+dialogue));
 }
 document.querySelectorAll(".voice-play").forEach(b=>b.addEventListener("click",()=>speakDialogue(b.dataset.role)));
 

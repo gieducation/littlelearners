@@ -5,7 +5,45 @@ const grid=document.getElementById("activities"),toast=document.getElementById("
 function showToast(msg){toast.textContent=msg;toast.classList.add("show");clearTimeout(timer);timer=setTimeout(()=>toast.classList.remove("show"),1900)}
 function render(){const items=current==="play"?play:nursery;grid.innerHTML=items.map(([ico,title,sub,color])=>'<button class="tile" style="--tile:'+color+'"><span class="ico">'+ico+'</span><b>'+title+'</b><small>'+sub+'</small></button>').join("");document.getElementById("dashTitle").textContent=current==="play"?"Playkids ప్రపంచం":"Nursery ప్రపంచం";grid.querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>showToast("త్వరలో మనం ఈ ఆట ఆడుకుందాం! 🎈")))} function openDashboard(level){current=level;render();document.getElementById("chooseScreen").classList.add("hidden");document.getElementById("dashboard").classList.remove("hidden");window.scrollTo({top:0,behavior:"smooth"})}
 document.querySelectorAll(".level").forEach(b=>b.addEventListener("click",()=>openDashboard(b.dataset.level))); document.getElementById("switchLevel").addEventListener("click",()=>{document.getElementById("dashboard").classList.add("hidden");document.getElementById("chooseScreen").classList.remove("hidden");window.scrollTo({top:0,behavior:"smooth"})});
-document.querySelectorAll(".nav button").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".nav button").forEach(x=>x.classList.toggle("active",x===b));const tab=b.dataset.tab;document.getElementById("dashboard").classList.add("hidden");document.getElementById("storiesScreen").classList.add("hidden");if(tab==="home"){document.getElementById("chooseScreen").classList.remove("hidden");window.scrollTo({top:0,behavior:"smooth"});}else if(tab==="stories"){document.getElementById("chooseScreen").classList.add("hidden");document.getElementById("storiesScreen").classList.remove("hidden");window.scrollTo({top:0,behavior:"smooth"});}else if(tab==="rhymes"){document.getElementById("chooseScreen").classList.remove("hidden");showToast("తెలుగు, English పాటలు త్వరలో వస్తాయి! 🎵");}else if(tab==="myspace"){document.getElementById("chooseScreen").classList.remove("hidden");showToast("నా బుల్లి ప్రపంచం త్వరలో సిద్ధమవుతుంది! 🌟");}}));
+function openStoriesScreen(){
+ const choose=document.getElementById("chooseScreen");
+ const dashboard=document.getElementById("dashboard");
+ const stories=document.getElementById("storiesScreen");
+ const browse=document.getElementById("storyBrowse");
+ const reader=document.getElementById("storyReader");
+ if(!stories||!browse||!reader){showToast("కథల విభాగం లోడ్ కాలేదు. మళ్లీ ప్రయత్నించండి.");return}
+ choose.classList.add("hidden");
+ dashboard.classList.add("hidden");
+ reader.classList.add("hidden");
+ browse.classList.remove("hidden");
+ stories.classList.remove("hidden");
+ activeStoryCategory="all";
+ document.querySelectorAll("#storyCategories [data-cat]").forEach(x=>x.classList.remove("active"));
+ const allButton=document.querySelector(".story-all-button");
+ if(allButton)allButton.classList.add("active");
+ renderStoryList();
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+document.querySelectorAll(".nav button").forEach(b=>b.addEventListener("click",()=>{
+ document.querySelectorAll(".nav button").forEach(x=>x.classList.toggle("active",x===b));
+ const tab=b.dataset.tab;
+ document.getElementById("dashboard").classList.add("hidden");
+ if(tab==="home"){
+  document.getElementById("storiesScreen").classList.add("hidden");
+  document.getElementById("chooseScreen").classList.remove("hidden");
+  window.scrollTo({top:0,behavior:"smooth"});
+ }else if(tab==="stories"){
+  openStoriesScreen();
+ }else if(tab==="rhymes"){
+  document.getElementById("storiesScreen").classList.add("hidden");
+  document.getElementById("chooseScreen").classList.remove("hidden");
+  showToast("తెలుగు, English పాటలు త్వరలో వస్తాయి! 🎵");
+ }else if(tab==="myspace"){
+  document.getElementById("storiesScreen").classList.add("hidden");
+  document.getElementById("chooseScreen").classList.remove("hidden");
+  showToast("నా బుల్లి ప్రపంచం త్వరలో సిద్ధమవుతుంది! 🌟");
+ }
+}));
 let appMuted=false, deferredInstall=null;
 
 /* Seven-day Telugu welcome cycle. Each speaker button plays only that speaker's full dialogue. */

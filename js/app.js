@@ -91,15 +91,13 @@ function renderStoryList(){
  if(!data.length){list.innerHTML='<p class="story-empty">ఈ విభాగంలో కథలు కనిపించడం లేదు. అన్ని కథలు ఎంచుకుని చూడండి.</p>';return;}list.querySelectorAll("[data-story]").forEach(b=>b.addEventListener("click",()=>openStory(Number(b.dataset.story))));
 }
 function openStory(i){
- activeStory=i;const x=littleStories[i];stopStoryVoice();document.getElementById("storyBrowse").classList.add("hidden");const reader=document.getElementById("storyReader");reader.classList.remove("hidden");
- const storyText=String(x[3]||"").replace(/([.!?।])\s+/g,"$1\n");const storyParagraphs=storyText.split(/\n+/).filter(Boolean).map((line,n)=>'<p><span>'+(n+1)+'</span>'+line+'</p>').join("");
-reader.innerHTML='<button class="story-back" id="storyBack">← కథలన్నీ</button><div class="story-reader"><span class="story-tag">'+storyCategories[x[0]]+'</span><div class="story-visual '+x[0]+'-visual"><div class="visual-sun"></div><div class="visual-cloud cloud-a"></div><div class="visual-cloud cloud-b"></div><div class="visual-ground"></div><div class="visual-main">'+x[1]+'</div><span class="visual-spark spark-a">✦</span><span class="visual-spark spark-b">✧</span></div><h2>'+x[2]+'</h2><div class="story-body">'+storyParagraphs+'</div><div class="story-listen-actions"><button class="story-voice" id="readFullStory">📖 కథ వినండి</button><button class="story-voice subbu-voice" id="readMoral">🌟 నీతి వినండి</button><button class="story-voice" id="readGood">👍 మంచి పనులు</button><button class="story-voice subbu-voice" id="readCareful">💡 చేయకూడనివి</button></div><div class="story-insight"><b>🌟 కథలో నీతి</b>'+x[4]+'</div><div class="story-insight"><b>🌱 మనం నేర్చుకోవలసినవి</b>'+x[5]+'</div><div class="story-goodbad"><div class="story-good"><b>👍 మంచి పనులు</b><br>'+x[6]+'</div><div class="story-care"><b>💡 చేయకూడనివి</b><br>'+x[7]+'</div></div><div class="story-question"><b>🤔 సూరి అడిగే చిన్న ప్రశ్న</b><br>'+x[8]+'<button id="storyAnswer">సుబ్బూ, సమాధానం చెప్పు!</button></div></div>';
+ activeStory=i;const x=littleStories[i];stopStoryVoice();
+ document.getElementById("storyBrowse").classList.add("hidden");
+ const reader=document.getElementById("storyReader");reader.classList.remove("hidden");
+ reader.innerHTML='<button class="story-back" id="storyBack">← కథలన్నీ</button><div class="story-reader"><div class="story-visual '+x[0]+'-visual"><div class="visual-sun"></div><div class="visual-cloud cloud-a"></div><div class="visual-cloud cloud-b"></div><div class="visual-ground"></div><div class="visual-main">'+x[1]+'</div><span class="visual-spark spark-a">✦</span><span class="visual-spark spark-b">✧</span></div><h2>'+x[2]+'</h2><div class="story-body">'+x[3]+'</div><div class="story-listen-actions"><button class="story-voice" id="readFullStory">📖 కథ వినండి</button><button class="story-voice subbu-voice" id="readMoral">🌟 నీతి వినండి</button></div><div class="story-insight story-one-moral"><b>🌟 ఈ కథ మనకు చెప్పేది</b>'+x[4]+'</div></div>';
  document.getElementById("storyBack").addEventListener("click",closeStory);
  document.getElementById("readFullStory").addEventListener("click",()=>readStoryPartByPart(i,"story"));
  document.getElementById("readMoral").addEventListener("click",()=>readStoryPartByPart(i,"moral"));
- document.getElementById("readGood").addEventListener("click",()=>readStoryPartByPart(i,"good"));
- document.getElementById("readCareful").addEventListener("click",()=>readStoryPartByPart(i,"careful"));
- document.getElementById("storyAnswer").addEventListener("click",()=>{showToast("చాలా బాగుంది చిన్నారులూ! కలిసి ఆలోచిద్దాం 🌟");readStoryPartByPart(i,"question")});
  window.scrollTo({top:0,behavior:"smooth"});
 }
 function closeStory(){stopStoryVoice();document.getElementById("storyReader").classList.add("hidden");document.getElementById("storyBrowse").classList.remove("hidden");window.scrollTo({top:0,behavior:"smooth"})}
@@ -110,9 +108,10 @@ function readStoryPartByPart(i,part){
  if(appMuted){showToast("ముందుగా Speaker ఆన్ చేయండి 🔊");return}
  if(!("speechSynthesis" in window)){showToast("ఈ ఫోన్‌లో voice అందుబాటులో లేదు");return}
  stopStoryVoice();const token=storyVoiceToken,x=littleStories[i];
- const content={story:x[2]+". "+x[3],moral:"కథలో నీతి. "+x[4]+". మనం నేర్చుకోవలసినవి. "+x[5],good:"మంచి పనులు. "+x[6],careful:"మనం జాగ్రత్తపడాల్సినవి. "+x[7],question:"సూరి అడిగే ప్రశ్న. "+x[8]}[part];
- const intro=part==="story"?"హాయ్ చిన్నారులూ! నేను సూరి. రండి, ఈ కథ విందాం. ":"";
- speakStoryPart(intro+content,part==="careful"?"subbu":"suri",token);
+ const content=part==="story"
+  ?"నమస్తే చిన్నారులూ! నేను సూరి. రండి, మీకు ఒక చక్కని కథ చెబుతాను. "+x[2]+". "+x[3]+" కథ అయిపోయింది. మీకు కథ నచ్చిందా చిన్నారులూ?"
+  :"ఈ కథ మనకు ఒక మంచి విషయం నేర్పుతుంది. "+x[4];
+ speakStoryPart(content,part==="moral"?"subbu":"suri",token);
 }
 document.getElementById("storyCategories").querySelectorAll("[data-cat]").forEach(b=>b.addEventListener("click",()=>{activeStoryCategory=b.dataset.cat;document.querySelectorAll("[data-cat]").forEach(x=>x.classList.toggle("active",x===b));renderStoryList();document.getElementById("storyListTitle").scrollIntoView({behavior:"smooth",block:"start"})}));
 document.querySelector(".story-all-button").addEventListener("click",()=>{activeStoryCategory="all";document.querySelectorAll("[data-cat]").forEach(x=>x.classList.toggle("active",x.classList.contains("story-all-button")));renderStoryList();document.getElementById("storyListTitle").scrollIntoView({behavior:"smooth",block:"start"})});

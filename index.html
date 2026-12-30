@@ -292,6 +292,48 @@
 .voice-play svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .day-chip{display:inline-flex;align-items:center;gap:5px;margin-top:5px;padding:3px 10px;border-radius:20px;background:#ffffffd9;border:1px solid #fff;color:#176344;font-size:10px;font-weight:800}
 @media(max-height:680px){.talk-bubble span{font-size:10px;min-height:30px}.voice-play{min-height:29px;padding:4px 9px}}
+
+/* Stories world: bright, readable and child-first */
+.stories-screen{padding:10px 0 24px}
+.stories-hero{position:relative;overflow:hidden;border-radius:26px;padding:17px 15px;background:linear-gradient(135deg,#e6f7ff,#fff1d9 58%,#fce9f6);border:1px solid #fff;box-shadow:0 8px 24px #214f3510}
+.stories-hero h2{margin:0;color:#174d79;font-size:clamp(21px,5.5vw,27px);line-height:1.35}
+.stories-hero p{margin:5px 0 0;color:#496a7a;font-size:13px;line-height:1.6}
+.story-friends{display:flex;gap:8px;margin-top:12px}
+.story-friend{display:flex;align-items:center;gap:7px;border:1px solid #ffffff;background:#ffffffd9;border-radius:18px;padding:6px 10px;color:#245d7b;font-size:12px;font-weight:800}
+.story-friend.subbu-friend{color:#984a7a}
+.story-friend .face{width:31px;height:31px;border-radius:11px;display:grid;place-items:center;background:#e3f3ff;font-size:20px}
+.subbu-friend .face{background:#ffe8f4}
+.story-category-title{margin:19px 2px 10px;color:#174b35;font-size:17px;font-weight:900}
+.story-categories{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.story-category{border:1px solid #e5eee7;border-radius:19px;min-height:92px;padding:11px;text-align:left;background:var(--catbg,#fff);color:#244c39;box-shadow:0 5px 15px #173d2809}
+.story-category .cat-ico{font-size:25px;display:block}
+.story-category b{display:block;font-size:13px;margin-top:4px}
+.story-category small{font-size:10px;color:#60796a}
+.story-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.story-card{border:1px solid #e5eee7;border-radius:18px;padding:11px;text-align:left;background:#fff;min-height:112px;box-shadow:0 5px 15px #173d2808;color:#244c39}
+.story-card .story-no{font:700 10px Poppins;color:#6e8a79}
+.story-card .story-emoji{display:block;font-size:25px;margin:3px 0}
+.story-card b{display:block;font-size:12px;line-height:1.45}
+.story-card small{display:block;color:#708276;font-size:10px;margin-top:3px}
+.story-reader{margin-top:13px;padding:14px;border:1px solid #e4eee6;border-radius:23px;background:#fff;box-shadow:0 8px 25px #173d280b}
+.story-reader h2{font-size:20px;color:#18543a;margin:5px 0 8px;line-height:1.45}
+.story-reader .story-body{font-size:14px;line-height:1.9;color:#344f40;white-space:pre-line}
+.story-reader .story-illustration{height:104px;border-radius:17px;background:linear-gradient(135deg,#e5f6ff,#fff1d5);display:grid;place-items:center;font-size:55px}
+.story-reader .story-tag{display:inline-block;border-radius:20px;background:#edf7ef;color:#267449;padding:4px 9px;font-size:10px;font-weight:800}
+.story-voice-row{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.story-voice{border:0;border-radius:15px;padding:10px 13px;background:#eaf5ff;color:#175b8a;font-size:12px;font-weight:800}
+.story-voice.subbu-voice{background:#fff0f8;color:#9a3f78}
+.story-insight{margin-top:10px;padding:11px;border-radius:15px;background:#f2f8f2;color:#355c43;font-size:12px;line-height:1.65}
+.story-insight b{display:block;color:#18543a;margin-bottom:3px;font-size:13px}
+.story-goodbad{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.story-goodbad>div{padding:10px;border-radius:14px;font-size:11px;line-height:1.55}
+.story-good{background:#eaf7ed;color:#285f3c}.story-care{background:#fff4e9;color:#87572d}
+.story-back{border:1px solid #dce9df;background:#fff;border-radius:13px;padding:8px 12px;color:#276344;font-size:12px;font-weight:800;margin-bottom:10px}
+.story-question{margin-top:10px;border:1px dashed #c9dfce;border-radius:15px;padding:11px;background:#fbfefb;color:#315d42;font-size:12px;line-height:1.6}
+.story-question button{display:block;margin-top:8px;border:0;border-radius:12px;background:#e8f5eb;padding:8px 11px;color:#23613d;font-weight:800;font-size:11px}
+@media(min-width:600px){.story-categories{grid-template-columns:repeat(4,1fr)}.story-list{grid-template-columns:repeat(3,1fr)}.stories-hero{padding:22px}.story-reader{padding:20px}}
+@media(max-width:360px){.story-list{gap:7px}.story-card{padding:9px;min-height:105px}.story-card b{font-size:11px}.story-category{padding:9px}}
+
 </style>
 </head>
 <body>
@@ -332,6 +374,28 @@
   <div class="little-message">⭐ చిన్న చిన్న అడుగులు… చక్కని ఎదుగుదల!</div>
 </section>
 </section>
+
+<section id="storiesScreen" class="hidden stories-screen">
+  <div class="stories-hero">
+    <h2>📚 మన మంచి కథల ప్రపంచం</h2>
+    <p>హాయ్ చిన్నారులూ! నేను సూరిని… నేను సుబ్బుని! మనం కలిసి కథలు విందాం, నవ్వుకుందాం, మంచి విషయాలు తెలుసుకుందాం.</p>
+    <div class="story-friends"><div class="story-friend"><span class="face">👧🏻</span> సూరి</div><div class="story-friend subbu-friend"><span class="face">🐻</span> సుబ్బు</div></div>
+  </div>
+  <div id="storyBrowse">
+    <div class="story-category-title">మన కథల రకాలు</div>
+    <div class="story-categories" id="storyCategories">
+      <button class="story-category" data-cat="all" style="--catbg:#eef8ff"><span class="cat-ico">📖</span><b>అన్ని కథలు</b><small>39 చక్కని కథలు</small></button>
+      <button class="story-category" data-cat="fun" style="--catbg:#fff5df"><span class="cat-ico">😄</span><b>నవ్వుల కథలు</b><small>10 సరదా కథలు</small></button>
+      <button class="story-category" data-cat="moral" style="--catbg:#eef8f0"><span class="cat-ico">🌱</span><b>నీతి కథలు</b><small>10 మంచి పాఠాలు</small></button>
+      <button class="story-category" data-cat="values" style="--catbg:#fff0f7"><span class="cat-ico">💛</span><b>మన విలువలు</b><small>10 మంచి అలవాట్లు</small></button>
+      <button class="story-category" data-cat="human" style="--catbg:#f2efff"><span class="cat-ico">🌍</span><b>మంచి మనుషులుగా</b><small>9 మంచి పనులు</small></button>
+    </div>
+    <div class="story-category-title" id="storyListTitle">ఈ రోజు ఒక మంచి కథ ఎంచుకోండి</div>
+    <div class="story-list" id="storyList"></div>
+  </div>
+  <div id="storyReader" class="hidden"></div>
+</section>
+
 <section id="dashboard" class="hidden">\n<div class="dash-top"><h2 id="dashTitle">Playkids ప్రపంచం</h2><button class="switch-level" id="switchLevel">⇄ క్లాస్ మార్చు</button></div>\n<div class="dash-welcome"><b>హాయ్ చిన్నారి!</b><p>ఆడుతూ, పాడుతూ, సరదాగా నేర్చుకుందాం.</p></div>\n<div class="section-head"><h2>ఈరోజు ఏం చేద్దాం?</h2></div>
 <section class="grid" id="activities">
 <button class="tile" style="--tile:#fff0d5"><span class="ico">🌈</span><b>Let’s Explore</b><small>రంగులు, ఆకారాలు, బొమ్మలు</small></button>
@@ -353,7 +417,7 @@ const grid=document.getElementById("activities"),toast=document.getElementById("
 function showToast(msg){toast.textContent=msg;toast.classList.add("show");clearTimeout(timer);timer=setTimeout(()=>toast.classList.remove("show"),1900)}
 function render(){const items=current==="play"?play:nursery;grid.innerHTML=items.map(([ico,title,sub,color])=>'<button class="tile" style="--tile:'+color+'"><span class="ico">'+ico+'</span><b>'+title+'</b><small>'+sub+'</small></button>').join("");document.getElementById("dashTitle").textContent=current==="play"?"Playkids ప్రపంచం":"Nursery ప్రపంచం";grid.querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>showToast("త్వరలో మనం ఈ ఆట ఆడుకుందాం! 🎈")))} function openDashboard(level){current=level;render();document.getElementById("chooseScreen").classList.add("hidden");document.getElementById("dashboard").classList.remove("hidden");window.scrollTo({top:0,behavior:"smooth"})}
 document.querySelectorAll(".level").forEach(b=>b.addEventListener("click",()=>openDashboard(b.dataset.level))); document.getElementById("switchLevel").addEventListener("click",()=>{document.getElementById("dashboard").classList.add("hidden");document.getElementById("chooseScreen").classList.remove("hidden");window.scrollTo({top:0,behavior:"smooth"})});
-document.querySelectorAll(".nav button").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".nav button").forEach(x=>x.classList.toggle("active",x===b));const tab=b.dataset.tab;if(tab==="home"){document.getElementById("dashboard").classList.add("hidden");document.getElementById("chooseScreen").classList.remove("hidden");window.scrollTo({top:0,behavior:"smooth"});}else if(tab==="stories"){showToast("మన మంచి కథల ప్రపంచం త్వరలో వస్తుంది! 📖");}else if(tab==="rhymes"){showToast("తెలుగు, English పాటలు త్వరలో వస్తాయి! 🎵");}else if(tab==="myspace"){showToast("నా బుల్లి ప్రపంచం త్వరలో సిద్ధమవుతుంది! 🌟");}}));
+document.querySelectorAll(".nav button").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".nav button").forEach(x=>x.classList.toggle("active",x===b));const tab=b.dataset.tab;document.getElementById("dashboard").classList.add("hidden");document.getElementById("storiesScreen").classList.add("hidden");if(tab==="home"){document.getElementById("chooseScreen").classList.remove("hidden");window.scrollTo({top:0,behavior:"smooth"});}else if(tab==="stories"){document.getElementById("chooseScreen").classList.add("hidden");document.getElementById("storiesScreen").classList.remove("hidden");window.scrollTo({top:0,behavior:"smooth"});}else if(tab==="rhymes"){document.getElementById("chooseScreen").classList.remove("hidden");showToast("తెలుగు, English పాటలు త్వరలో వస్తాయి! 🎵");}else if(tab==="myspace"){document.getElementById("chooseScreen").classList.remove("hidden");showToast("నా బుల్లి ప్రపంచం త్వరలో సిద్ధమవుతుంది! 🌟");}}));
 let appMuted=false, deferredInstall=null;
 
 /* Seven-day Telugu welcome cycle. Suri speaks first; Subbu follows automatically. */
@@ -375,13 +439,84 @@ function makeTeluguUtterance(message,onDone){const u=new SpeechSynthesisUtteranc
 function speakDialogue(role){if(appMuted){showToast("ముందుగా Speaker ఆన్ చేయండి 🔊");return}if(!("speechSynthesis" in window)){showToast("ఈ బ్రౌజర్‌లో voice అందుబాటులో లేదు");return}const run=++voiceRun;window.speechSynthesis.cancel();if(role==="suri"){const first=makeTeluguUtterance(todayDialogue.suri,()=>{if(run!==voiceRun||appMuted)return;const pause=setTimeout(()=>{if(run===voiceRun&&!appMuted)window.speechSynthesis.speak(makeTeluguUtterance(todayDialogue.subbu));},450);});window.speechSynthesis.speak(first)}else{window.speechSynthesis.speak(makeTeluguUtterance(todayDialogue.subbu))}}
 document.querySelectorAll(".voice-play").forEach(b=>b.addEventListener("click",()=>speakDialogue(b.dataset.role)));
 
+
+/* 39 original, gentle Telugu stories for little learners */
+const littleStories=[
+["fun","😄","తలకిందుల గొడుగు","ఒక రోజు బంటి గొడుగును తలకిందులుగా పట్టుకుని బయటికి వెళ్లాడు. వర్షం పడకపోయినా గొడుగు నిండా ఆకులు చేరాయి. సుబ్బు చూసి నవ్వాడు. బంటి కూడా నవ్వుతూ, “ఇది ఆకుల బుట్ట అయిపోయిందే!” అన్నాడు. ఇద్దరూ ఆకులను చెట్టుకింద వేసి ఆడుకున్నారు.","సరదాగా నవ్వుకోవచ్చు; వస్తువులను సరిగ్గా వాడటం నేర్చుకోవాలి.","వస్తువులను జాగ్రత్తగా వాడాలి.","గొడుగును సరిగ్గా పట్టుకోవడం.","వస్తువులను నిర్లక్ష్యంగా వదలడం.","బంటి గొడుగులో ఏమి చేరాయి?"],
+["fun","🐒","కోతి పెట్టుకున్న టోపీ","చిన్న కోతి మున్నీ తాతయ్య టోపీ పెట్టుకుంది. అద్దంలో చూసుకుని రాజులా నడిచింది. టోపీ కళ్ల మీదకు జారడంతో దారి కనిపించలేదు. తాతయ్య నవ్వుతూ టోపీ సరిచేశాడు. మున్నీ “ఇది నాకు చాలా పెద్దది!” అంది.","మనకు సరిపోయే వస్తువులనే వాడాలి.","మన వస్తువులు, ఇతరుల వస్తువులు గుర్తించాలి.","అనుమతి తీసుకుని వాడటం.","అనుమతి లేకుండా తీసుకోవడం.","మున్నీ టోపీ ఎవరిది?"],
+["fun","🐸","కప్ప పాట పోటీ","చెరువులో కప్పలు పాటలు పాడాయి. చిన్న కప్ప గట్టిగా అరవగా, పెద్ద కప్ప మెల్లగా పాడింది. అందరూ తమ తమ పాటలతో చెరువును సందడిగా చేశారు. చిన్న కప్పకు తన మృదువైన స్వరం కూడా అందంగా ఉందని తెలిసింది.","ప్రతి ఒక్కరికీ ప్రత్యేకమైన ప్రతిభ ఉంటుంది.","ఇతరులను గౌరవించాలి.","మన ప్రత్యేకతను ఆనందించాలి.","ఇతరులతో పోల్చి బాధపడటం.","కప్పలు ఏం చేశాయి?"],
+["fun","🐘","ఏనుగు చిన్న చెప్పులు","చింటూ ఏనుగు చిన్న చెప్పులు వేసుకోవాలని ప్రయత్నించింది. అవి తొడుక్కోలేకపోయింది. స్నేహితులు నవ్వకుండా, “నీకు పెద్ద చెప్పులు కావాలి” అని చెప్పారు. అందరూ కలిసి సరైన చెప్పులు వెతికారు.","స్నేహితుడిని ఎగతాళి చేయకుండా సహాయం చేయాలి.","సరదాలో కూడా మర్యాద ఉండాలి.","సహాయం చేయడం.","ఇతరులను వెక్కిరించడం.","చింటూకి స్నేహితులు ఎలా సహాయం చేశారు?"],
+["fun","🐿️","ఉడుత మర్చిపోయిన గింజ","ఉడుత చిట్టి గింజ ఎక్కడ పెట్టిందో మర్చిపోయింది. చెట్టు కింద వెతికింది, రాయి వెనుక చూసింది. చివరికి తన చిన్న బుట్టలోనే దొరికింది. “ఇకపై వస్తువులు ఒకేచోట పెడతాను” అంది.","క్రమం పాటిస్తే వస్తువులు సులభంగా దొరుకుతాయి.","వస్తువులను సర్దుకోవాలి.","వాడిన తర్వాత స్థానంలో పెట్టడం.","వస్తువులను ఎక్కడ పడితే అక్కడ పెట్టడం.","గింజ ఎక్కడ దొరికింది?"],
+["fun","🐦","చిలుక మాటల గందరగోళం","చిలుక రాము “శుభోదయం” అనాల్సింది “శుభరాత్రి” అంది. అందరూ నవ్వారు. రాము కూడా నవ్వి, సరైన సమయం తెలుసుకుని మళ్లీ పలికింది. మరుసటి రోజు అందరికీ చక్కగా శుభోదయం చెప్పింది.","తప్పు జరిగితే నేర్చుకుని మళ్లీ ప్రయత్నించాలి.","తప్పులకు భయపడకూడదు.","మళ్లీ ప్రయత్నించడం.","తప్పు చేసినవారిని ఎగతాళి చేయడం.","రాము ఏ మాట నేర్చుకుంది?"],
+["fun","🐢","తాబేలు వేగం","తాబేలు తను నెమ్మదిగా నడుస్తానని బాధపడింది. కుందేలు దానికి దారి చూపమంది. తాబేలు ప్రశాంతంగా దారి గుర్తించి అందరినీ సరైన చెరువు దగ్గరకు తీసుకెళ్లింది. “నాకూ ఒక ప్రత్యేకమైన బలం ఉంది!” అంది.","ప్రతి ఒక్కరికీ తనదైన బలం ఉంటుంది.","మన సామర్థ్యాన్ని గుర్తించాలి.","ఓపికగా పని చేయడం.","ఇతరులను తక్కువగా చూడటం.","తాబేలు ఏ విషయంలో సహాయపడింది?"],
+["fun","🍌","అరటిపండు జారుడు","బుజ్జి కోతి అరటిపండు తొక్కను నేలపై వదిలేసింది. తానే జారి కూర్చుంది. వెంటనే తొక్కను చెత్తబుట్టలో వేసింది. “ఇక ఎవరూ జారిపోకూడదు!” అంది.","పరిశుభ్రత అందరి భద్రతకు అవసరం.","చెత్తను బుట్టలో వేయాలి.","తొక్కను చెత్తబుట్టలో వేయడం.","నేలపై చెత్త వేయడం.","కోతి ఏం మార్చుకుంది?"],
+["fun","🎈","ఎగిరిపోయిన బెలూన్","బంటి బెలూన్ గాలికి ఎగిరిపోయింది. అతను కాసేపు బాధపడ్డాడు. సూరి అతనితో కాగితంపై రంగుల బెలూన్లు గీయమంది. బంటి అందమైన బొమ్మ గీసి సంతోషించాడు.","పోయిన దాని గురించి బాధపడకుండా కొత్త ఆనందాన్ని వెతకాలి.","భావాలను పంచుకోవాలి.","మళ్లీ ప్రయత్నించి సృజనాత్మకంగా ఉండటం.","ఇతరులపై కోపం చూపడం.","సూరి బంటికి ఏం సూచించింది?"],
+["fun","🐔","కోడి పిల్లల లెక్క","కోడిపిల్లలు వరుసగా నిలబడ్డాయి. చిన్న కోడి ఒకటి రెండుసార్లు లెక్కపెట్టింది. చివరికి తన తోక వెనుక దాక్కున్న పిల్లను చూసి నవ్వింది. “ఇప్పుడు అందరూ ఉన్నారు!” అంది.","ఓపికగా గమనిస్తే సమస్యకు సమాధానం దొరుకుతుంది.","జాగ్రత్తగా గమనించాలి.","మళ్లీ లెక్కించడం.","తొందరపడి నిర్ణయించడం.","చివరికి పిల్ల ఎక్కడ ఉంది?"],
+["moral","🐜","చీమల చిన్న బృందం","ఒక చీమకు పెద్ద ఆహారపు ముక్క దొరికింది. ఒంటరిగా మోయలేక స్నేహితులను పిలిచింది. అందరూ కలిసి ముక్కను గూటికి తీసుకెళ్లారు. చిన్న చీమలు కలిసి పనిచేస్తే పెద్ద పని కూడా సులభమని తెలుసుకున్నాయి.","కలిసి పనిచేస్తే పని సులభమవుతుంది.","సహకారం, ఐక్యత ముఖ్యమైనవి.","స్నేహితులతో కలిసి పని చేయడం.","సహాయం అడగడానికి సంకోచించడం.","చీమలు ఎలా ఆహారాన్ని తీసుకెళ్లాయి?"],
+["moral","🌱","చిన్న విత్తనం","మీన ఒక విత్తనం నాటింది. మరుసటి రోజే మొక్క రాలేదని నిరాశపడింది. అమ్మ ప్రతిరోజూ నీళ్లు పోయమంది. కొన్ని రోజుల తర్వాత చిన్న మొలక వచ్చింది. మీన ఆనందంగా దాన్ని చూసుకుంది.","మంచి ఫలితాలకు ఓపిక, శ్రద్ధ అవసరం.","రోజూ శ్రద్ధగా చూసుకోవాలి.","ఓపికగా ప్రయత్నించడం.","తొందరపడి వదిలేయడం.","మొక్క పెరగడానికి మీన ఏం చేసింది?"],
+["moral","🐇","కుందేలు పంచుకున్న క్యారెట్","కుందేలు దగ్గర రెండు క్యారెట్లు ఉన్నాయి. ఆకలిగా ఉన్న ముళ్లపందిని చూసి ఒకటి ఇచ్చింది. ఇద్దరూ కలిసి తిన్నారు. ఆ రోజు ఇద్దరికీ భోజనం కంటే స్నేహం ఎక్కువ ఆనందం ఇచ్చింది.","పంచుకుంటే ఆనందం పెరుగుతుంది.","ఇతరుల అవసరాన్ని గుర్తించాలి.","ఆహారం పంచుకోవడం.","అన్నీ మనకే కావాలని అనుకోవడం.","కుందేలు ఏమి పంచుకుంది?"],
+["moral","💧","నీటి విలువ","చిన్నారి చేతులు కడిగిన తర్వాత కుళాయి తెరిచి వదిలేసింది. తాతయ్య నీరు ఎంత విలువైనదో వివరించాడు. ఆ రోజు నుంచి అవసరమైనంత నీటినే వాడి కుళాయి మూసింది.","నీటిని వృథా చేయకూడదు.","ప్రకృతి వనరులను కాపాడాలి.","నీటిని పొదుపుగా వాడటం.","కుళాయి తెరిచి వదిలేయడం.","చిన్నారి ఏ అలవాటు మార్చుకుంది?"],
+["moral","🐕","దాహమైన కుక్కపిల్ల","వేసవి రోజున ఒక కుక్కపిల్ల దాహంతో ఉంది. రవి పెద్దవారిని పిలిచి, వారి సహాయంతో నీటి గిన్నె పెట్టించాడు. కుక్కపిల్ల నీరు తాగింది. రవి జంతువులకు సహాయం చేయడం పెద్దల సహకారంతో చేయాలని నేర్చుకున్నాడు.","జంతువుల పట్ల దయ చూపాలి; భద్రతను పాటించాలి.","జంతువులకు నీరు అందించడంలో పెద్దల సహాయం తీసుకోవాలి.","దూరం నుంచి జాగ్రత్తగా సహాయం చేయడం.","తెలియని జంతువును భయపెట్టడం లేదా తాకడం.","రవి ఎవరి సహాయం తీసుకున్నాడు?"],
+["moral","🧹","మన వీధి శుభ్రత","పిల్లలు ఆడుకునే ప్రదేశంలో కాగితాలు పడ్డాయి. అందరూ పెద్దలతో కలిసి వాటిని చెత్తబుట్టలో వేశారు. మరుసటి రోజు ఆ ప్రదేశం శుభ్రంగా కనిపించింది.","పరిశుభ్రత మనందరి బాధ్యత.","పరిసరాలను శుభ్రంగా ఉంచాలి.","చెత్తను సరైన బుట్టలో వేయడం.","ఎక్కడపడితే అక్కడ చెత్త వేయడం.","పిల్లలు ఎవరితో కలిసి శుభ్రం చేశారు?"],
+["moral","🕊️","నిజం చెప్పిన చిట్టి","చిట్టి పొరపాటున గ్లాసు కిందపడేసింది. మొదట భయపడింది. తర్వాత అమ్మకు నిజం చెప్పింది. అమ్మ జాగ్రత్తగా ఉండాలని చెప్పి, కలిసి శుభ్రం చేశారు.","నిజం చెప్పడం మంచిది; పొరపాటును సరిదిద్దుకోవాలి.","తప్పును అంగీకరించాలి.","నిజాయితీగా చెప్పడం.","తప్పును దాచడం.","చిట్టి అమ్మకు ఏమి చెప్పింది?"],
+["moral","🪴","మొక్కకు మిత్రుడు","ఆదిత్య పాఠశాల దగ్గర చిన్న మొక్కను చూశాడు. దానికి నీరు పోయడానికి టీచర్ అనుమతి తీసుకున్నాడు. ప్రతిరోజూ చూసుకున్నాడు. కొంతకాలానికి మొక్కకు కొత్త ఆకులు వచ్చాయి.","ప్రకృతిని ప్రేమించి సంరక్షించాలి.","మొక్కలను జాగ్రత్తగా చూసుకోవాలి.","పెద్దల సూచనతో మొక్కకు నీరు పోయడం.","మొక్కలను విరగగొట్టడం.","మొక్కకు కొత్త ఆకులు రావడానికి ఏమి సహాయపడింది?"],
+["moral","🧩","పూర్తి అయిన బొమ్మ","లీల బొమ్మ పజిల్ పూర్తి చేయలేకపోయింది. అన్నయ్య ఒక్కో ముక్కను గమనించమన్నాడు. లీల ఓపికగా ప్రయత్నించి బొమ్మ పూర్తి చేసింది.","ఓపికగా ప్రయత్నిస్తే నేర్చుకోగలం.","సమస్యను చిన్న భాగాలుగా చూడాలి.","శ్రద్ధగా ప్రయత్నించడం.","కోపంతో ఆటను వదిలేయడం.","లీల ఎలా పజిల్ పూర్తి చేసింది?"],
+["moral","🌞","ఉదయపు అలవాట్లు","చిన్నారి ఉదయం లేచి పళ్లు తోమి, ముఖం కడిగి, అల్పాహారం తిన్నాడు. ఆ రోజు ఉత్సాహంగా ఆడుకున్నాడు. మంచి అలవాట్లు రోజును ఆనందంగా ప్రారంభిస్తాయని తెలుసుకున్నాడు.","మంచి దినచర్య ఆరోగ్యానికి తోడ్పడుతుంది.","పరిశుభ్రత, సమయపాలన పాటించాలి.","రోజూ పళ్లు తోముకోవడం.","శుభ్రతను నిర్లక్ష్యం చేయడం.","చిన్నారి ఉదయం ఏ అలవాట్లు పాటించాడు?"],
+["values","🤝","ఒకే బొమ్మ ఇద్దరికీ","అను, బాలు ఇద్దరికీ ఒకే బొమ్మ కావాలి. వారు గొడవపడకుండా టైమర్ పెట్టుకుని మారిమారి ఆడుకున్నారు. ఇద్దరికీ ఆడుకునే అవకాశం వచ్చింది.","పంచుకోవడం, వంతు కోసం వేచి ఉండడం మంచి అలవాటు.","స్నేహితుల హక్కులను గౌరవించాలి.","మారిమారి ఆడుకోవడం.","లాక్కోవడం, గొడవపడటం.","పిల్లలు బొమ్మను ఎలా పంచుకున్నారు?"],
+["values","👵","అమ్మమ్మకు చిరునవ్వు","అమ్మమ్మ నెమ్మదిగా నడుస్తోంది. చిన్నారి ఆమెకు నమస్కారం చెప్పి, కూర్చోవడానికి కుర్చీ తీసుకొచ్చింది. అమ్మమ్మ సంతోషంగా ఆశీర్వదించింది.","పెద్దలతో మర్యాదగా, ఆప్యాయంగా ఉండాలి.","గౌరవంగా మాట్లాడాలి.","పెద్దలకు చిన్న సహాయం చేయడం.","పెద్దలను పట్టించుకోకపోవడం.","చిన్నారి అమ్మమ్మకు ఏం చేసింది?"],
+["values","🧸","కొత్త స్నేహితుడు","పాఠశాలకు కొత్తగా వచ్చిన చిన్నారి ఒంటరిగా కూర్చుంది. మేఘ ఆమె దగ్గరకు వెళ్లి పేరు అడిగి, ఆటలో చేరమంది. కొద్దిసేపటికే ఇద్దరూ మంచి స్నేహితులయ్యారు.","కొత్తవారిని ఆప్యాయంగా పలకరించాలి.","అందరినీ ఆటలో చేర్చుకోవాలి.","స్నేహంగా పలకరించడం.","ఎవరినైనా ఒంటరిగా వదిలేయడం.","మేఘ కొత్త స్నేహితురాలిని ఎలా ఆహ్వానించింది?"],
+["values","🙏","ధన్యవాదాల పువ్వు","టీచర్ రంగుల పుస్తకం ఇచ్చింది. చిన్నారి చిరునవ్వుతో ధన్యవాదాలు చెప్పింది. ఇంట్లో సహాయం చేసిన నాన్నకు కూడా కృతజ్ఞతలు తెలిపింది. ఆ మాటలు అందరికీ ఆనందం ఇచ్చాయి.","ధన్యవాదాలు చెప్పడం మంచి మర్యాద.","సహాయం చేసినవారిని గుర్తించాలి.","కృతజ్ఞతతో మాట్లాడటం.","సహాయాన్ని పట్టించుకోకపోవడం.","చిన్నారి ఎవరికి ధన్యవాదాలు చెప్పింది?"],
+["values","🫶","క్షమాపణ చెప్పిన బాలు","బాలు ఆడుతూ స్నేహితుడి బొమ్మను పగలగొట్టాడు. వెంటనే క్షమాపణ చెప్పి, పెద్దల సహాయంతో దాన్ని సరిచేయడానికి ప్రయత్నించాడు. స్నేహితుడు అతన్ని క్షమించాడు.","తప్పు జరిగితే క్షమాపణ చెప్పి సరిచేయాలి.","మన పనికి బాధ్యత తీసుకోవాలి.","క్షమాపణ చెప్పడం.","తప్పును ఇతరులపై నెట్టడం.","బాలు తన తప్పును ఎలా సరిచేశాడు?"],
+["values","🍎","పంచుకున్న పండు","స్నేహితులందరూ పండ్లు తెచ్చారు. ఒకరి దగ్గర పండు లేకపోవడంతో మిగతావారు తమ పండ్లను పంచుకున్నారు. అందరూ కలిసి ఆనందంగా తిన్నారు.","పంచుకోవడం స్నేహాన్ని పెంచుతుంది.","అందరినీ కలుపుకోవాలి.","ఆహారాన్ని పంచుకోవడం.","స్నేహితుడిని పక్కన పెట్టడం.","పిల్లలు పండ్లను ఎలా పంచుకున్నారు?"],
+["values","🗣️","మృదువైన మాట","చిన్నారి కోపంగా మాట్లాడితే స్నేహితుడు బాధపడ్డాడు. తర్వాత చిన్నారి మృదువుగా మాట్లాడి క్షమాపణ చెప్పింది. ఇద్దరూ మళ్లీ కలిసి ఆడుకున్నారు.","మంచి మాట మనసులను దగ్గర చేస్తుంది.","మాట్లాడేటప్పుడు మర్యాదగా ఉండాలి.","మృదువుగా మాట్లాడటం.","కఠినంగా మాట్లాడటం.","స్నేహితుడు ఎందుకు బాధపడ్డాడు?"],
+["values","🧑‍🤝‍🧑","అందరికీ చోటుంది","ఆటలో కొందరినే చేర్చుకున్నారు. సూరి అందరికీ అవకాశం ఇవ్వాలని గుర్తుచేసింది. పిల్లలు కొత్త నియమం పెట్టి అందరూ కలిసి ఆడుకున్నారు.","ప్రతి ఒక్కరికీ గౌరవం, అవకాశం ఇవ్వాలి.","విభిన్నతను గౌరవించాలి.","అందరినీ ఆటలో చేర్చుకోవడం.","ఎవరినైనా కావాలని తప్పించడం.","కొత్త నియమం ఏమిటి?"],
+["values","🎨","రంగుల స్నేహం","ఒకరికి నీలం రంగు ఇష్టం, మరొకరికి పసుపు. ఇద్దరూ తమ చిత్రాలను పక్కపక్కన పెట్టారు. రెండు చిత్రాలూ అందంగా ఉన్నాయని ఆనందించారు.","ప్రతి ఒక్కరి అభిరుచి వేరైనా గౌరవించాలి.","ఇతరుల ఇష్టాలను గౌరవించాలి.","వేర్వేరు అభిరుచులను మెచ్చుకోవడం.","నా ఇష్టమే అందరికీ ఉండాలని అనుకోవడం.","పిల్లలకు ఏ రంగులు ఇష్టం?"],
+["values","💌","మంచి మాటల చీటీ","పిల్లలు ఒకరికొకరు మంచి మాటల చీటీలు రాశారు. “నువ్వు మంచి స్నేహితుడివి”, “నాతో ఆడినందుకు ధన్యవాదాలు” అని రాశారు. అందరి ముఖాల్లో చిరునవ్వులు కనిపించాయి.","మంచి మాటలు ఇతరులకు ఆనందం ఇస్తాయి.","ప్రోత్సహించే మాటలు చెప్పాలి.","స్నేహితులను మెచ్చుకోవడం.","ఎగతాళి చేసే మాటలు మాట్లాడటం.","చీటీల్లో పిల్లలు ఏమి రాశారు?"],
+["human","🌳","మొక్కకు నీళ్లు","పిల్లలు అంగన్‌వాడీ దగ్గర మొక్క నాటారు. టీచర్‌తో కలిసి నీళ్లు పోసి, దాని చుట్టూ చిన్న కంచె పెట్టారు. మొక్క పెరుగుతుంటే అందరూ ఆనందించారు.","ప్రకృతిని కాపాడటం మన బాధ్యత.","మొక్కలు నాటి సంరక్షించాలి.","పెద్దలతో కలిసి మొక్కను చూసుకోవడం.","మొక్కలను తొక్కడం లేదా విరగగొట్టడం.","పిల్లలు మొక్కను ఎలా కాపాడారు?"],
+["human","🧼","శుభ్రమైన చేతులు","ఆట ముగిసిన తర్వాత పిల్లలు చేతులు కడుక్కున్నారు. భోజనం ముందు కూడా సబ్బుతో చేతులు శుభ్రం చేసుకున్నారు. టీచర్ పరిశుభ్రత ఆరోగ్యానికి మంచిదని చెప్పింది.","పరిశుభ్రత ఆరోగ్యాన్ని కాపాడుతుంది.","భోజనం ముందు చేతులు కడుక్కోవాలి.","సబ్బుతో చేతులు కడుక్కోవడం.","చేతులు కడగకుండా తినడం.","పిల్లలు ఎప్పుడు చేతులు కడుక్కున్నారు?"],
+["human","🚦","రోడ్డు దాటే ముందు","చిన్నారి రోడ్డు దగ్గరకు వచ్చింది. ఒంటరిగా దాటకుండా పెద్దవారి చేయి పట్టుకుంది. ఇద్దరూ జాగ్రత్తగా దారి దాటి వెళ్లారు.","రోడ్డు దగ్గర ఎప్పుడూ పెద్దల సహాయం తీసుకోవాలి.","భద్రతా నియమాలు పాటించాలి.","పెద్దవారి తోడుతో దాటడం.","ఒంటరిగా పరుగెత్తి దాటడం.","చిన్నారి ఎవరి చేయి పట్టుకుంది?"],
+["human","🐦","పక్షుల నీటి గిన్నె","వేసవిలో పక్షులు దాహంతో ఉన్నాయని పిల్లలు గమనించారు. పెద్దల సహాయంతో నీడలో నీటి గిన్నె పెట్టారు. ప్రతిరోజూ శుభ్రమైన నీరు మార్చారు.","జంతువులు, పక్షుల పట్ల దయ చూపాలి.","నీటిని శుభ్రంగా ఉంచాలి.","పెద్దల సహాయంతో నీరు పెట్టడం.","మురికి నీరు ఉంచడం.","పిల్లలు నీటి గిన్నె ఎక్కడ పెట్టారు?"],
+["human","🗑️","చెత్తకు సరైన చోటు","చిన్నారి కాగితాన్ని నేలపై వేయబోయింది. స్నేహితుడు చెత్తబుట్ట చూపించాడు. ఇద్దరూ చెత్తను బుట్టలో వేశారు. ఆ ప్రదేశం శుభ్రంగా మారింది.","చెత్తను ఎప్పుడూ సరైన బుట్టలో వేయాలి.","పరిసరాలను శుభ్రంగా ఉంచాలి.","చెత్తబుట్ట వాడటం.","చెత్తను రోడ్డుపై వేయడం.","స్నేహితుడు ఏం చూపించాడు?"],
+["human","🧑‍🏫","టీచర్ మాట విందాం","ఆటలో ఒక చిన్నారి జారి పడకుండా టీచర్ జాగ్రత్త చెప్పింది. పిల్లలు ఆ సూచన విని సురక్షితంగా ఆడుకున్నారు. అందరూ ఆనందంగా ఇంటికి వెళ్లారు.","భద్రత కోసం పెద్దల సూచనలు వినాలి.","సందేహం ఉంటే పెద్దలను అడగాలి.","సూచనలు పాటించడం.","ప్రమాదకరంగా పరుగెత్తడం.","టీచర్ ఎందుకు జాగ్రత్త చెప్పింది?"],
+["human","💡","విద్యుత్‌కు దూరంగా","చిన్నారి గోడ దగ్గర వైర్లు చూసింది. వాటిని తాకకుండా వెంటనే పెద్దవారికి చెప్పింది. పెద్దలు సురక్షితంగా సమస్యను చూసుకున్నారు.","విద్యుత్ వైర్లు, ప్లగ్‌లను తాకకూడదు.","ప్రమాదం కనిపిస్తే పెద్దలకు చెప్పాలి.","దూరంగా ఉండి సహాయం కోరడం.","వైర్లు లేదా ప్లగ్‌లతో ఆడుకోవడం.","చిన్నారి ఏం చేయకుండా ఆగింది?"],
+["human","🌼","మన పరిసరాల పూలు","పిల్లలు తోటలో అందమైన పూలు చూశారు. వాటిని కోయకుండా రంగులు గమనించి చిత్రాలు గీశారు. పూలు మొక్కపైనే అందంగా ఉంటాయని తెలుసుకున్నారు.","ప్రకృతిని ఆస్వాదిస్తూ కాపాడాలి.","మొక్కలు, పూలను నాశనం చేయకూడదు.","పూలను గమనించి చిత్రించడం.","అవసరం లేకుండా పూలు కోయడం.","పిల్లలు పూలను ఎలా ఆస్వాదించారు?"],
+["human","❤️","చిన్న సహాయం పెద్ద ఆనందం","ఒక చిన్నారి పుస్తకాలు సర్దలేక ఇబ్బంది పడింది. స్నేహితుడు రెండు పుస్తకాలు తీసుకుని సహాయం చేశాడు. ఇద్దరూ కలిసి పుస్తకాలను సర్ది, తర్వాత కథ చదివారు.","చిన్న సహాయం కూడా పెద్ద ఆనందాన్ని ఇస్తుంది.","ఇతరుల అవసరాన్ని గమనించాలి.","సహాయం చేయడం, ధన్యవాదాలు చెప్పడం.","ఇబ్బందిలో ఉన్నవారిని పట్టించుకోకపోవడం.","స్నేహితుడు ఏం సహాయం చేశాడు?"]
+];
+const storyCategories={fun:"నవ్వుల కథలు",moral:"నీతి కథలు",values:"మన విలువలు",human:"మంచి మనుషులుగా ఎదుగుదాం"};
+let activeStoryCategory="all",activeStory=null;
+function renderStoryList(){
+ const list=document.getElementById("storyList");
+ const data=littleStories.map((x,i)=>({x,i})).filter(({x})=>activeStoryCategory==="all"||x[0]===activeStoryCategory);
+ document.getElementById("storyListTitle").textContent=activeStoryCategory==="all"?"మొత్తం 39 కథలు":storyCategories[activeStoryCategory];
+ list.innerHTML=data.map(({x,i})=>'<button class="story-card" data-story="'+i+'"><span class="story-no">కథ '+String(i+1).padStart(2,"0")+'</span><span class="story-emoji">'+x[1]+'</span><b>'+x[2]+'</b><small>'+storyCategories[x[0]]+'</small></button>').join("");
+ list.querySelectorAll("[data-story]").forEach(b=>b.addEventListener("click",()=>openStory(Number(b.dataset.story))));
+}
+function openStory(i){
+ activeStory=i;const x=littleStories[i];document.getElementById("storyBrowse").classList.add("hidden");const reader=document.getElementById("storyReader");reader.classList.remove("hidden");
+ reader.innerHTML='<button class="story-back" id="storyBack">← కథలన్నీ</button><div class="story-reader"><span class="story-tag">కథ '+(i+1)+' · '+storyCategories[x[0]]+'</span><div class="story-illustration">'+x[1]+'</div><h2>'+x[2]+'</h2><div class="story-voice-row"><button class="story-voice" id="storySuri">🔊 సూరితో వినండి</button><button class="story-voice subbu-voice" id="storySubbu">🔊 సుబ్బుతో వినండి</button></div><div class="story-body">'+x[3]+'</div><div class="story-insight"><b>🌟 కథలో నీతి</b>'+x[4]+'</div><div class="story-insight"><b>🌱 మనం నేర్చుకోవలసినవి</b>'+x[5]+'</div><div class="story-goodbad"><div class="story-good"><b>👍 మంచి పనులు</b><br>'+x[6]+'</div><div class="story-care"><b>⚠️ జాగ్రత్తపడాల్సినవి</b><br>'+x[7]+'</div></div><div class="story-question"><b>🤔 సూరి అడిగే చిన్న ప్రశ్న</b><br>'+x[8]+'<button id="storyAnswer">సుబ్బూ, సమాధానం చెప్పు!</button></div></div>';
+ document.getElementById("storyBack").addEventListener("click",closeStory);document.getElementById("storySuri").addEventListener("click",()=>readStory(i,"suri"));document.getElementById("storySubbu").addEventListener("click",()=>readStory(i,"subbu"));document.getElementById("storyAnswer").addEventListener("click",()=>{showToast("చాలా బాగుంది చిన్నారులూ! కలిసి ఆలోచిద్దాం 🌟");readStory(i,"subbu",true)});window.scrollTo({top:0,behavior:"smooth"});
+}
+function closeStory(){stopStoryVoice();document.getElementById("storyReader").classList.add("hidden");document.getElementById("storyBrowse").classList.remove("hidden");window.scrollTo({top:0,behavior:"smooth"})}
+let storyVoiceToken=0;
+function stopStoryVoice(){storyVoiceToken++;if("speechSynthesis" in window)window.speechSynthesis.cancel()}
+function speakStoryPart(text,role,token,done){if(token!==storyVoiceToken||appMuted)return;const u=new SpeechSynthesisUtterance(text);u.lang="te-IN";u.rate=role==="suri"?.87:.92;u.pitch=role==="suri"?1.08:1.16;const v=window.speechSynthesis.getVoices().find(v=>/^te[-_]/i.test(v.lang));if(v)u.voice=v;u.onend=()=>{if(token===storyVoiceToken&&done)done()};window.speechSynthesis.speak(u)}
+function readStory(i,role,answerOnly=false){
+ if(appMuted){showToast("ముందుగా Speaker ఆన్ చేయండి 🔊");return}if(!("speechSynthesis" in window)){showToast("ఈ ఫోన్‌లో voice అందుబాటులో లేదు");return}
+ stopStoryVoice();const token=storyVoiceToken,x=littleStories[i];
+ const storyIntro=role==="suri"?"హాయ్ చిన్నారులూ! నేను సూరిని. ఈ రోజు మనం ఒక చక్కని కథ విందాం. కథ విన్నాక మనం ఏం నేర్చుకున్నామో కలిసి తెలుసుకుందాం.": "హాయ్ ఫ్రెండ్స్! నేను సుబ్బుని. కథలోని పాత్రలతో కలిసి సరదాగా ప్రయాణం చేద్దాం!";
+ const text=answerOnly?("చిన్నారులూ, ఆలోచించి చెప్పండి. "+x[8]):(x[2]+". "+x[3]+". కథలో నీతి. "+x[4]+". మనం నేర్చుకోవలసినవి. "+x[5]+". మంచి పనులు. "+x[6]+". జాగ్రత్త. "+x[7]+".");
+ if(role==="suri")speakStoryPart(storyIntro,"suri",token,()=>speakStoryPart(text,"suri",token));else speakStoryPart(storyIntro+" "+text,"subbu",token);
+}
+document.getElementById("storyCategories").querySelectorAll("[data-cat]").forEach(b=>b.addEventListener("click",()=>{activeStoryCategory=b.dataset.cat;renderStoryList()}));
+renderStoryList();
+
 function updateOnline(){const el=document.getElementById("onlineStatus");const online=navigator.onLine;el.innerHTML=online?'<svg viewBox="0 0 24 24"><path d="M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0M12 20h.01"/></svg>':'<svg viewBox="0 0 24 24"><path d="M3 3 21 21M5 12.5a10 10 0 0 1 7-2.8M8.5 16a5 5 0 0 1 7 0"/></svg>';el.classList.toggle("offline",!online);el.title=online?"Online":"Offline";el.setAttribute("aria-label",el.title)}
 window.addEventListener("online",updateOnline);window.addEventListener("offline",updateOnline);updateOnline();
 window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferredInstall=e;document.getElementById("installBtn").classList.remove("hidden")});
 window.addEventListener("appinstalled",()=>{deferredInstall=null;document.getElementById("installBtn").classList.add("hidden");showToast("యాప్ ఇన్‌స్టాల్ అయింది! 🎉")});
 document.getElementById("installBtn").addEventListener("click",async()=>{if(deferredInstall){deferredInstall.prompt();await deferredInstall.userChoice;deferredInstall=null}else showToast("బ్రౌజర్ మెనూలో Add to Home screen ఎంచుకోండి")});
 if(window.matchMedia("(display-mode: standalone)").matches||navigator.standalone)document.getElementById("installBtn").classList.add("hidden");
-document.getElementById("soundBtn").addEventListener("click",()=>{appMuted=!appMuted;if(appMuted&&"speechSynthesis" in window){voiceRun++;window.speechSynthesis.cancel();}const b=document.getElementById("soundBtn");b.innerHTML=appMuted?'<svg viewBox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4zM16 9l5 6m0-6-5 6"/></svg>':'<svg viewBox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4zM15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>';b.classList.toggle("muted",appMuted);showToast(appMuted?"శబ్దం ఆఫ్‌లో ఉంది":"శబ్దం ఆన్‌లో ఉంది 🔊")});
+document.getElementById("soundBtn").addEventListener("click",()=>{appMuted=!appMuted;if(appMuted&&"speechSynthesis" in window){voiceRun++;window.speechSynthesis.cancel();stopStoryVoice();}const b=document.getElementById("soundBtn");b.innerHTML=appMuted?'<svg viewBox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4zM16 9l5 6m0-6-5 6"/></svg>':'<svg viewBox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4zM15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>';b.classList.toggle("muted",appMuted);showToast(appMuted?"శబ్దం ఆఫ్‌లో ఉంది":"శబ్దం ఆన్‌లో ఉంది 🔊")});
 const brandModal=document.getElementById("brandModal");document.getElementById("signatureBtn").addEventListener("click",()=>brandModal.classList.remove("hidden"));document.getElementById("closeBrand").addEventListener("click",()=>brandModal.classList.add("hidden"));brandModal.addEventListener("click",e=>{if(e.target===brandModal)brandModal.classList.add("hidden")});document.addEventListener("keydown",e=>{if(e.key==="Escape")brandModal.classList.add("hidden")});
 render();
 </script>

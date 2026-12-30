@@ -44,9 +44,7 @@ document.querySelectorAll(".nav button").forEach(b=>b.addEventListener("click",(
   openStoriesScreen();
  }else if(tab==="rhymes"){
   document.body.classList.remove("stories-fullscreen");
-  document.getElementById("storiesScreen").classList.add("hidden");
-  document.getElementById("chooseScreen").classList.remove("hidden");
-  showToast("తెలుగు, English పాటలు త్వరలో వస్తాయి! 🎵");
+  openRhymesScreen();
  }else if(tab==="myspace"){
   document.body.classList.remove("stories-fullscreen");
   document.getElementById("storiesScreen").classList.add("hidden");

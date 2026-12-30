@@ -104,16 +104,19 @@ function openStory(i){
  activeStory=i;const x=littleStories[i];const narrator=i%2===0?"suri":"subbu";const narratorName=narrator==="suri"?"సూరి":"సుబ్బు";stopStoryVoice();
  document.getElementById("storyBrowse").classList.add("hidden");
  const reader=document.getElementById("storyReader");reader.classList.remove("hidden");
- reader.innerHTML='<button class="story-back" id="storyBack">← కథలన్నీ</button><div class="story-reader"><div class="story-visual '+x[0]+'-visual"><div class="visual-sun"></div><div class="visual-cloud cloud-a"></div><div class="visual-cloud cloud-b"></div><div class="visual-ground"></div><div class="visual-main">'+x[1]+'</div><span class="visual-spark spark-a">✦</span><span class="visual-spark spark-b">✧</span></div><h2>'+x[2]+'</h2><div class="story-body">'+x[3]+'</div><div class="story-listen-actions"><button class="story-voice" id="readFullStory">📖 '+narratorName+' కథ చెబుతుంది</button><button class="story-voice subbu-voice" id="readMoral">🌟 నీతి వినండి</button></div><div class="story-insight story-one-moral"><b>🌟 ఈ కథ మనకు చెప్పేది</b>'+x[4]+'</div></div>';
+ reader.innerHTML='<button class="story-back" id="storyBack">← కథలన్నీ</button><div class="story-reader"><button class="story-speed-button" id="storySpeedButton" type="button" aria-label="కథ చెప్పే వేగం మార్చండి">⏩ వేగం 1×</button><div class="story-visual '+x[0]+'-visual"><div class="visual-sun"></div><div class="visual-cloud cloud-a"></div><div class="visual-cloud cloud-b"></div><div class="visual-ground"></div><div class="visual-main">'+x[1]+'</div><span class="visual-spark spark-a">✦</span><span class="visual-spark spark-b">✧</span></div><h2>'+x[2]+'</h2><div class="story-body">'+x[3]+'</div><div class="story-listen-actions"><button class="story-voice" id="readFullStory">📖 '+narratorName+' కథ చెబుతుంది</button><button class="story-voice subbu-voice" id="readMoral">🌟 నీతి వినండి</button></div><div class="story-insight story-one-moral"><b>🌟 ఈ కథ మనకు చెప్పేది</b>'+x[4]+'</div></div>';
  document.getElementById("storyBack").addEventListener("click",closeStory);
+ document.getElementById("storySpeedButton").addEventListener("click",cycleStorySpeed);
  document.getElementById("readFullStory").addEventListener("click",()=>readStoryPartByPart(i,"story"));
  document.getElementById("readMoral").addEventListener("click",()=>readStoryPartByPart(i,"moral"));
  window.scrollTo({top:0,behavior:"smooth"});
 }
 function closeStory(){stopStoryVoice();document.getElementById("storyReader").classList.add("hidden");document.getElementById("storyBrowse").classList.remove("hidden");window.scrollTo({top:0,behavior:"smooth"})}
 let storyVoiceToken=0;
+let storySpeechRate=1;
+function cycleStorySpeed(){storySpeechRate=storySpeechRate===1?.8:storySpeechRate===.8?.5:1;const button=document.getElementById("storySpeedButton");if(button)button.textContent="⏩ వేగం "+storySpeechRate+"×"}
 function stopStoryVoice(){storyVoiceToken++;if("speechSynthesis" in window)window.speechSynthesis.cancel()}
-function speakStoryPart(text,role,token,done){if(token!==storyVoiceToken||appMuted)return;const u=new SpeechSynthesisUtterance(text);u.lang="te-IN";u.rate=role==="suri"?.87:.92;u.pitch=role==="suri"?1.08:1.16;const v=window.speechSynthesis.getVoices().find(v=>/^te[-_]/i.test(v.lang));if(v)u.voice=v;u.onend=()=>{if(token===storyVoiceToken&&done)done()};window.speechSynthesis.speak(u)}
+function speakStoryPart(text,role,token,done){if(token!==storyVoiceToken||appMuted)return;const u=new SpeechSynthesisUtterance(text);u.lang="te-IN";u.rate=storySpeechRate;u.pitch=role==="suri"?1.08:1.16;const v=window.speechSynthesis.getVoices().find(v=>/^te[-_]/i.test(v.lang));if(v)u.voice=v;u.onend=()=>{if(token===storyVoiceToken&&done)done()};window.speechSynthesis.speak(u)}
 function readStoryPartByPart(i,part){
  if(appMuted){showToast("ముందుగా Speaker ఆన్ చేయండి 🔊");return}
  if(!("speechSynthesis" in window)){showToast("ఈ ఫోన్‌లో voice అందుబాటులో లేదు");return}

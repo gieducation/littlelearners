@@ -8,23 +8,34 @@ document.querySelectorAll(".level").forEach(b=>b.addEventListener("click",()=>op
 document.querySelectorAll(".nav button").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".nav button").forEach(x=>x.classList.toggle("active",x===b));const tab=b.dataset.tab;document.getElementById("dashboard").classList.add("hidden");document.getElementById("storiesScreen").classList.add("hidden");if(tab==="home"){document.getElementById("chooseScreen").classList.remove("hidden");window.scrollTo({top:0,behavior:"smooth"});}else if(tab==="stories"){document.getElementById("chooseScreen").classList.add("hidden");document.getElementById("storiesScreen").classList.remove("hidden");window.scrollTo({top:0,behavior:"smooth"});}else if(tab==="rhymes"){document.getElementById("chooseScreen").classList.remove("hidden");showToast("తెలుగు, English పాటలు త్వరలో వస్తాయి! 🎵");}else if(tab==="myspace"){document.getElementById("chooseScreen").classList.remove("hidden");showToast("నా బుల్లి ప్రపంచం త్వరలో సిద్ధమవుతుంది! 🌟");}}));
 let appMuted=false, deferredInstall=null;
 
-/* Seven-day Telugu welcome cycle. Suri speaks first; Subbu follows automatically. */
+/* Seven-day Telugu welcome cycle. Each speaker button plays only that speaker's full dialogue. */
 const weeklyDialogues=[
- {day:"సోమవారం",suri:"హాయ్ చిన్నారులూ! కొత్త వారం వచ్చేసింది. ఈ రోజు కొత్త విషయాలు నేర్చుకోవడానికి సిద్ధమా?",subbu:"యే! నేను సిద్ధం! రండి ఫ్రెండ్స్… ఆనందంగా ఆడుకుందాం, నేర్చుకుందాం!"},
- {day:"మంగళవారం",suri:"చిన్నారులూ! మన చుట్టూ ఎన్ని రంగులు చూశారా? ఎరుపు, పసుపు, ఆకుపచ్చ… మీకు ఏ రంగు ఇష్టం?",subbu:"నాకు అన్ని రంగులూ ఇష్టమే! రండి… రంగుల బొమ్మలతో ఆడుకుందాం!"},
- {day:"బుధవారం",suri:"హలో పిల్లలూ! ఈ రోజు మనం అక్షరాలతో స్నేహం చేద్దామా? అ… ఆ… ఇ… ఈ…",subbu:"నేను కూడా చెబుతాను! అక్షరాలు పలుకుదాం, కొత్త పదాలు తెలుసుకుందాం!"},
- {day:"గురువారం",suri:"చిన్నారులూ! ఒకటి, రెండు, మూడు… మనం కలిసి లెక్కపెడదామా?",subbu:"తప్పకుండా! వేళ్లతో లెక్కపెడదాం. ఆటల్లో సంఖ్యలు నేర్చుకుందాం!"},
- {day:"శుక్రవారం",suri:"హాయ్ పిల్లలూ! ఈ రోజు చక్కని పాటలు పాడుదామా? మంచి కథలు విందామా?",subbu:"వావ్! నాకు కథలంటే చాలా ఇష్టం. రండి… పాటలతో సందడి చేద్దాం!"},
- {day:"శనివారం",suri:"హలో చిన్నారులూ! ఈ రోజు బొమ్మలు, ఆకారాలు, సరదా ఆటలతో ఆడుకుందామా?",subbu:"నేను రెడీ! ఆడుతూ కొత్త విషయాలు తెలుసుకుందాం. భలే సరదాగా ఉంటుంది!"},
- {day:"ఆదివారం",suri:"శుభోదయం చిన్నారులూ! ఈ రోజు మనం మంచి మాటలు తెలుసుకుందాం. అందరితో ప్రేమగా, మంచిగా ఉందాం!",subbu:"అవును! నవ్వుతూ ఉండాలి, అందరికీ సహాయం చేయాలి. అందరికీ ఆనందం పంచాలి!"}
+ {day:"సోమవారం",suri:"హాయ్ చిన్నారులూ! కొత్త వారం వచ్చేసింది. ఈ రోజు కొత్త విషయాలు నేర్చుకోవడానికి సిద్ధమా?",subbu:"రండి పిల్లలూ! ఆనందంగా ఆడుకుందాం, కొత్త విషయాలు నేర్చుకుందాం!"},
+ {day:"మంగళవారం",suri:"చిన్నారులూ! మన చుట్టూ ఎన్ని రంగులు చూశారా? ఎరుపు, పసుపు, ఆకుపచ్చ… మీకు ఏ రంగు ఇష్టం?",subbu:"రండి పిల్లలూ! రంగుల బొమ్మలతో సరదాగా ఆడుకుందాం!"},
+ {day:"బుధవారం",suri:"హలో పిల్లలూ! ఈ రోజు మనం అక్షరాలతో స్నేహం చేద్దామా? అ… ఆ… ఇ… ఈ…",subbu:"రండి పిల్లలూ! అక్షరాలు పలుకుదాం, కొత్త పదాలు తెలుసుకుందాం!"},
+ {day:"గురువారం",suri:"చిన్నారులూ! ఒకటి, రెండు, మూడు… మనం కలిసి లెక్కపెడదామా?",subbu:"రండి పిల్లలూ! వేళ్లతో లెక్కపెడదాం, ఆటల్లో సంఖ్యలు నేర్చుకుందాం!"},
+ {day:"శుక్రవారం",suri:"హాయ్ పిల్లలూ! ఈ రోజు చక్కని పాటలు పాడుదామా? మంచి కథలు విందామా?",subbu:"రండి పిల్లలూ! పాటలు పాడుతూ, మంచి కథలు విందాం!"},
+ {day:"శనివారం",suri:"హలో చిన్నారులూ! ఈ రోజు బొమ్మలు, ఆకారాలు, సరదా ఆటలతో ఆడుకుందామా?",subbu:"రండి పిల్లలూ! ఆడుతూ కొత్త విషయాలు తెలుసుకుందాం. భలే సరదాగా ఉంటుంది!"},
+ {day:"ఆదివారం",suri:"శుభోదయం చిన్నారులూ! ఈ రోజు మనం మంచి మాటలు తెలుసుకుందాం. అందరితో మంచిగా ఉందాం!",subbu:"రండి పిల్లలూ! నవ్వుతూ ఉందాం, అందరికీ సహాయం చేద్దాం!"}
 ];
-const dayIndex=(new Date().getDay()+6)%7;const todayDialogue=weeklyDialogues[dayIndex];
-document.getElementById("suriDialogue").textContent=todayDialogue.suri;
-document.getElementById("subbuDialogue").textContent=todayDialogue.subbu;
-const dayChip=document.createElement("span");dayChip.className="day-chip";dayChip.textContent="☀️ ఈ రోజు: "+todayDialogue.day;document.querySelector(".welcome-copy").appendChild(dayChip);
+const dayIndex=(new Date().getDay()+6)%7;
+const todayDialogue=weeklyDialogues[dayIndex];
 let voiceRun=0;
-function makeTeluguUtterance(message,onDone){const u=new SpeechSynthesisUtterance(message);u.lang="te-IN";u.rate=.88;u.pitch=1.08;const telugu=window.speechSynthesis.getVoices().find(v=>/^te[-_]/i.test(v.lang));if(telugu)u.voice=telugu;if(onDone)u.onend=onDone;return u}
-function speakDialogue(role){if(appMuted){showToast("ముందుగా Speaker ఆన్ చేయండి 🔊");return}if(!("speechSynthesis" in window)){showToast("ఈ బ్రౌజర్‌లో voice అందుబాటులో లేదు");return}voiceRun++;window.speechSynthesis.cancel();const message=role==="suri"?todayDialogue.suri:todayDialogue.subbu;window.speechSynthesis.speak(makeTeluguUtterance(message))}
+function makeTeluguUtterance(message){
+ const u=new SpeechSynthesisUtterance(message);
+ u.lang="te-IN";u.rate=.88;u.pitch=1.08;
+ const telugu=window.speechSynthesis.getVoices().find(v=>/^te[-_]/i.test(v.lang));
+ if(telugu)u.voice=telugu;
+ return u;
+}
+function speakDialogue(role){
+ if(appMuted){showToast("ముందుగా Speaker ఆన్ చేయండి 🔊");return}
+ if(!("speechSynthesis" in window)){showToast("ఈ బ్రౌజర్‌లో voice అందుబాటులో లేదు");return}
+ voiceRun++;
+ window.speechSynthesis.cancel();
+ const message=role==="suri"?todayDialogue.suri:todayDialogue.subbu;
+ window.speechSynthesis.speak(makeTeluguUtterance(message));
+}
 document.querySelectorAll(".voice-play").forEach(b=>b.addEventListener("click",()=>speakDialogue(b.dataset.role)));
 
 

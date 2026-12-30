@@ -30,9 +30,7 @@
   if(!("speechSynthesis" in window)){toast("ఈ బ్రౌజర్‌లో voice అందుబాటులో లేదు");return}
   stop();const myToken=token,narrator=i%2===0?"సూరి":"సుబ్బు";
   const lead=s.lang==="en-IN"?"Hello little friends, I am "+(narrator==="సూరి"?"Suri":"Subbu")+". Let us say it together. ":"నమస్తే చిన్నారులూ! నేను "+narrator+". రండి, కలిసి పాడుకుందాం. ";
-  const u=new SpeechSynthesisUtterance(lead+s.title+". "+s.lyrics.replace(/\n/g," "));
-  u.lang=s.lang||"te-IN";u.rate=speed*.82;u.pitch=narrator==="సూరి"?1.08:1.16;
-  const voice=window.speechSynthesis.getVoices().find(v=>s.lang==="en-IN"?/^en[-_]IN/i.test(v.lang):/^te[-_]/i.test(v.lang));if(voice)u.voice=voice;
+  const u=window.createLittleLearnerUtterance(lead+s.title+". "+s.lyrics.replace(/\n/g," "),narrator==="సూరి"?"suri":"subbu",s.lang||"te-IN",speed*.82);
   u.onend=()=>{if(myToken===token)toast("చాలా బాగా విన్నారు! ఇప్పుడు మీరూ పాడి చూడండి 🌟")};
   window.speechSynthesis.speak(u);
  }

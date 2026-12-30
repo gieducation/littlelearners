@@ -95,10 +95,10 @@ function renderStoryList(){
  if(!data.length){list.innerHTML='<p class="story-empty">ఈ విభాగంలో కథలు కనిపించడం లేదు. అన్ని కథలు ఎంచుకుని చూడండి.</p>';return;}list.querySelectorAll("[data-story]").forEach(b=>b.addEventListener("click",()=>openStory(Number(b.dataset.story))));
 }
 function openStory(i){
- activeStory=i;const x=littleStories[i];stopStoryVoice();
+ activeStory=i;const x=littleStories[i];const narrator=i%2===0?"suri":"subbu";const narratorName=narrator==="suri"?"సూరి":"సుబ్బు";stopStoryVoice();
  document.getElementById("storyBrowse").classList.add("hidden");
  const reader=document.getElementById("storyReader");reader.classList.remove("hidden");
- reader.innerHTML='<button class="story-back" id="storyBack">← కథలన్నీ</button><div class="story-reader"><div class="story-visual '+x[0]+'-visual"><div class="visual-sun"></div><div class="visual-cloud cloud-a"></div><div class="visual-cloud cloud-b"></div><div class="visual-ground"></div><div class="visual-main">'+x[1]+'</div><span class="visual-spark spark-a">✦</span><span class="visual-spark spark-b">✧</span></div><h2>'+x[2]+'</h2><div class="story-body">'+x[3]+'</div><div class="story-listen-actions"><button class="story-voice" id="readFullStory">📖 కథ వినండి</button><button class="story-voice subbu-voice" id="readMoral">🌟 నీతి వినండి</button></div><div class="story-insight story-one-moral"><b>🌟 ఈ కథ మనకు చెప్పేది</b>'+x[4]+'</div></div>';
+ reader.innerHTML='<button class="story-back" id="storyBack">← కథలన్నీ</button><div class="story-reader"><div class="story-visual '+x[0]+'-visual"><div class="visual-sun"></div><div class="visual-cloud cloud-a"></div><div class="visual-cloud cloud-b"></div><div class="visual-ground"></div><div class="visual-main">'+x[1]+'</div><span class="visual-spark spark-a">✦</span><span class="visual-spark spark-b">✧</span></div><h2>'+x[2]+'</h2><div class="story-body">'+x[3]+'</div><div class="story-listen-actions"><button class="story-voice" id="readFullStory">📖 ${narratorName} కథ చెబుతుంది</button><button class="story-voice subbu-voice" id="readMoral">🌟 నీతి వినండి</button></div><div class="story-insight story-one-moral"><b>🌟 ఈ కథ మనకు చెప్పేది</b>'+x[4]+'</div></div>';
  document.getElementById("storyBack").addEventListener("click",closeStory);
  document.getElementById("readFullStory").addEventListener("click",()=>readStoryPartByPart(i,"story"));
  document.getElementById("readMoral").addEventListener("click",()=>readStoryPartByPart(i,"moral"));
@@ -112,10 +112,14 @@ function readStoryPartByPart(i,part){
  if(appMuted){showToast("ముందుగా Speaker ఆన్ చేయండి 🔊");return}
  if(!("speechSynthesis" in window)){showToast("ఈ ఫోన్‌లో voice అందుబాటులో లేదు");return}
  stopStoryVoice();const token=storyVoiceToken,x=littleStories[i];
+ const narrator=i%2===0?"suri":"subbu";
+ const name=narrator==="suri"?"సూరి":"సుబ్బు";
+ const moralNarrator=narrator==="suri"?"subbu":"suri";
+ const moralName=moralNarrator==="suri"?"సూరి":"సుబ్బు";
  const content=part==="story"
-  ?"నమస్తే చిన్నారులూ! నేను సూరి. రండి, మీకు ఒక చక్కని కథ చెబుతాను. "+x[2]+". "+x[3]+" కథ అయిపోయింది. మీకు కథ నచ్చిందా చిన్నారులూ?"
-  :"ఈ కథ మనకు ఒక మంచి విషయం నేర్పుతుంది. "+x[4];
- speakStoryPart(content,part==="moral"?"subbu":"suri",token);
+  ?"నమస్తే చిన్నారులూ! నేను "+name+". రండి, మీకు ఒక చక్కని కథ చెబుతాను. "+x[2]+". "+x[3]+" కథ అయిపోయింది. మీకు కథ నచ్చిందా చిన్నారులూ?"
+  :"హాయ్ చిన్నారులూ! నేను "+moralName+". ఈ కథ మనకు ఒక మంచి విషయం నేర్పుతుంది. "+x[4];
+ speakStoryPart(content,part==="moral"?moralNarrator:narrator,token);
 }
 document.getElementById("storiesHomeBack").addEventListener("click",()=>{
  document.body.classList.remove("stories-fullscreen");
@@ -124,8 +128,33 @@ document.getElementById("storiesHomeBack").addEventListener("click",()=>{
  document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.tab==="home"));
  window.scrollTo({top:0,behavior:"smooth"});
 });
-document.getElementById("storyCategories").querySelectorAll("[data-cat]").forEach(b=>b.addEventListener("click",()=>{activeStoryCategory=b.dataset.cat;document.querySelectorAll("[data-cat]").forEach(x=>x.classList.toggle("active",x===b));renderStoryList();document.getElementById("storyListTitle").scrollIntoView({behavior:"smooth",block:"start"})}));
-document.querySelector(".story-all-button").addEventListener("click",()=>{activeStoryCategory="all";document.querySelectorAll("[data-cat]").forEach(x=>x.classList.toggle("active",x.classList.contains("story-all-button")));renderStoryList();document.getElementById("storyListTitle").scrollIntoView({behavior:"smooth",block:"start"})});
+document.getElementById("storyCategories").querySelectorAll("[data-cat]").forEach(b=>b.addEventListener("click",()=>{
+ activeStoryCategory=b.dataset.cat;
+ document.querySelector(".story-category-title").classList.add("hidden");
+ document.querySelector(".story-all-button").classList.add("hidden");
+ document.getElementById("storyCategories").classList.add("hidden");
+ document.getElementById("storySectionBack").classList.remove("hidden");
+ document.querySelectorAll("[data-cat]").forEach(x=>x.classList.toggle("active",x===b));
+ renderStoryList();window.scrollTo({top:0,behavior:"smooth"});
+}));
+document.getElementById("storySectionBack").addEventListener("click",()=>{
+ activeStoryCategory="all";
+ document.getElementById("storySectionBack").classList.add("hidden");
+ document.querySelector(".story-category-title").classList.remove("hidden");
+ document.querySelector(".story-all-button").classList.remove("hidden");
+ document.getElementById("storyCategories").classList.remove("hidden");
+ document.getElementById("storyListTitle").textContent="మీకు నచ్చిన కథల విభాగాన్ని ఎంచుకోండి";
+ document.getElementById("storyList").innerHTML="";
+ window.scrollTo({top:0,behavior:"smooth"});
+});
+document.querySelector(".story-all-button").addEventListener("click",()=>{
+ activeStoryCategory="all";
+ document.querySelector(".story-category-title").classList.add("hidden");
+ document.querySelector(".story-all-button").classList.add("hidden");
+ document.getElementById("storyCategories").classList.add("hidden");
+ document.getElementById("storySectionBack").classList.remove("hidden");
+ renderStoryList();window.scrollTo({top:0,behavior:"smooth"});
+});
 renderStoryList();
 
 function updateOnline(){const el=document.getElementById("onlineStatus");const online=navigator.onLine;el.innerHTML=online?'<svg viewBox="0 0 24 24"><path d="M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0M12 20h.01"/></svg>':'<svg viewBox="0 0 24 24"><path d="M3 3 21 21M5 12.5a10 10 0 0 1 7-2.8M8.5 16a5 5 0 0 1 7 0"/></svg>';el.classList.toggle("offline",!online);el.title=online?"Online":"Offline";el.setAttribute("aria-label",el.title)}

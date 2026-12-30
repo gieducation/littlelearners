@@ -14,7 +14,7 @@
   stop();el("chooseScreen").classList.add("hidden");el("dashboard").classList.add("hidden");el("storiesScreen").classList.add("hidden");
   el("rhymeReader").classList.add("hidden");el("rhymeBrowse").classList.remove("hidden");el("rhymesScreen").classList.remove("hidden");
   document.body.classList.remove("stories-fullscreen");document.body.classList.add("rhymes-fullscreen");
-  active="all";el("rhymeCategoryTitle").classList.remove("hidden");el("rhymeCategories").classList.remove("hidden");el("rhymeSectionBack").classList.add("hidden");
+  active="all";el("rhymeCategoryTitle").classList.remove("hidden");el("rhymeCategories").classList.remove("hidden");el("rhymeAllButton").classList.remove("hidden");el("rhymeSectionBack").classList.add("hidden");
   el("rhymeList").innerHTML="";render();window.scrollTo(0,0);
  }
  function openSong(i){
@@ -39,10 +39,13 @@
  function cycleSpeed(){speed=speed===1?.8:speed===.8?.5:1;el("rhymeSpeed").textContent="⏩ వేగం "+speed+"×"}
  function closeSong(){stop();el("rhymeReader").classList.add("hidden");el("rhymeBrowse").classList.remove("hidden");window.scrollTo(0,0)}
  el("rhymeCategories").querySelectorAll("[data-rhyme-cat]").forEach(b=>b.addEventListener("click",()=>{
-  active=b.dataset.rhymeCat;el("rhymeCategoryTitle").classList.add("hidden");el("rhymeCategories").classList.add("hidden");el("rhymeSectionBack").classList.remove("hidden");render();window.scrollTo(0,0);
+  active=b.dataset.rhymeCat;el("rhymeCategoryTitle").classList.add("hidden");el("rhymeCategories").classList.add("hidden");el("rhymeAllButton").classList.add("hidden");el("rhymeSectionBack").classList.remove("hidden");render();window.scrollTo(0,0);
  }));
+ el("rhymeAllButton").addEventListener("click",()=>{
+  active="all";el("rhymeCategoryTitle").classList.add("hidden");el("rhymeCategories").classList.add("hidden");el("rhymeAllButton").classList.add("hidden");el("rhymeSectionBack").classList.remove("hidden");render();window.scrollTo(0,0);
+ });
  el("rhymeSectionBack").addEventListener("click",()=>{
-  active="all";el("rhymeSectionBack").classList.add("hidden");el("rhymeCategoryTitle").classList.remove("hidden");el("rhymeCategories").classList.remove("hidden");el("rhymeList").innerHTML="";el("rhymeListTitle").textContent="మీకు నచ్చిన పాటల విభాగాన్ని ఎంచుకోండి";window.scrollTo(0,0);
+  active="all";el("rhymeSectionBack").classList.add("hidden");el("rhymeCategoryTitle").classList.remove("hidden");el("rhymeCategories").classList.remove("hidden");el("rhymeAllButton").classList.remove("hidden");el("rhymeList").innerHTML="";el("rhymeListTitle").textContent="మీకు నచ్చిన పాటల విభాగాన్ని ఎంచుకోండి";window.scrollTo(0,0);
  });
  el("rhymesHomeBack").addEventListener("click",()=>{
   stop();document.body.classList.remove("rhymes-fullscreen");el("rhymesScreen").classList.add("hidden");el("chooseScreen").classList.remove("hidden");

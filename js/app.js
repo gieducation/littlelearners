@@ -92,8 +92,8 @@ window.createLittleLearnerUtterance=function(message,role,lang,rate){
  return u;
 };
 
-function makeTeluguUtterance(message){
- return window.createLittleLearnerUtterance(message,"suri","te-IN",.88);
+function makeTeluguUtterance(message,role){
+ return window.createLittleLearnerUtterance(message,role||"suri","te-IN",.88);
 }
 function speakDialogue(role){
  if(appMuted){showToast("ముందుగా Speaker ఆన్ చేయండి 🔊");return}
@@ -102,7 +102,7 @@ function speakDialogue(role){
  window.speechSynthesis.cancel();
  const intro=role==="suri"?"నమస్తే చిన్నారులూ! నేను సూరి. ":"రండి అల్లరి పిడుగులూ! నేను సుబ్బు. ";
  const dialogue=role==="suri"?todayDialogue.suri:todayDialogue.subbu;
- window.speechSynthesis.speak(makeTeluguUtterance(intro+dialogue));
+ window.speechSynthesis.speak(makeTeluguUtterance(intro+dialogue,role));
 }
 document.querySelectorAll(".voice-play").forEach(b=>b.addEventListener("click",()=>speakDialogue(b.dataset.role)));
 

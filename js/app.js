@@ -34,6 +34,7 @@ function openStoriesScreen(){
 document.querySelectorAll(".nav button").forEach(b=>b.addEventListener("click",()=>{
  document.querySelectorAll(".nav button").forEach(x=>x.classList.toggle("active",x===b));
  const tab=b.dataset.tab;
+ if(tab!=="myspace")document.getElementById("mySpaceScreen").classList.add("hidden");
  document.getElementById("dashboard").classList.add("hidden");
  if(tab==="home"){
   document.body.classList.remove("stories-fullscreen","rhymes-fullscreen");

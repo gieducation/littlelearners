@@ -543,3 +543,52 @@ body.rhymes-fullscreen #rhymesScreen{position:fixed;inset:0;z-index:31;display:b
 
 .rhyme-all-button{width:100%;margin:11px 0 4px;padding:13px 16px;border:2px solid #cce8d4;border-radius:18px;background:#f0fbf2;color:#17613d;font:900 17px "Noto Sans Telugu",sans-serif;box-shadow:0 4px 0 #dceee0}
 .rhyme-all-button:active{transform:scale(.99)}
+
+/* My Little World: child-friendly profile, ID card, gifts, sharing and settings */
+.myspace-screen{padding:12px 0 30px}
+.myspace-home-back{min-height:43px;padding:8px 15px;border:1px solid #d6e9dc;border-radius:15px;background:#fff;color:#216343;font:700 14px "Noto Sans Telugu",sans-serif}
+.myspace-hero{display:flex;align-items:center;gap:12px;margin:12px 0;padding:18px 15px;border-radius:25px;background:linear-gradient(135deg,#e2f6ff,#fff0d5 58%,#fce8f5);border:1px solid #fff;box-shadow:0 8px 22px #214f3510}
+.myspace-hero-art{flex:0 0 65px;width:65px;height:65px;display:grid;place-items:center;border-radius:22px;background:#ffffffb8;font-size:43px}
+.myspace-hero span{font:800 9px Poppins,sans-serif;letter-spacing:1px;color:#63826d}
+.myspace-hero h2{margin:2px 0;color:#17583d;font-size:clamp(21px,5.8vw,27px);line-height:1.45}
+.myspace-hero p{margin:3px 0 0;color:#4b6b5a;font-size:12px;line-height:1.6}
+.myspace-profile-card{padding:16px;border:1px solid #e1eee4;border-radius:24px;background:#fff;box-shadow:0 7px 22px #173d280b}
+.myspace-profile-head{display:flex;align-items:center;gap:13px}
+.myspace-avatar{flex:0 0 76px;width:76px;height:76px;display:grid;place-items:center;border-radius:24px;background:linear-gradient(145deg,#fff0c8,#dff4ff);font-size:47px}
+.myspace-profile-name{flex:1;min-width:0}.myspace-profile-name span{font-size:11px;color:#6b8272}
+.myspace-profile-name h2{margin:2px 0;color:#174b35;font-size:22px;overflow-wrap:anywhere}
+.myspace-profile-name small{display:inline-block;padding:4px 10px;border-radius:20px;background:#edf8ef;color:#276b46;font-size:11px;font-weight:800}
+.myspace-edit-mini{width:42px;height:42px;border:0;border-radius:14px;background:#f0f8f2;font-size:19px}
+.myspace-profile-actions{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:14px}
+.myspace-profile-actions button{min-height:48px;border:0;border-radius:15px;padding:9px 7px;background:#eaf6ee;color:#17613d;font:800 12px "Noto Sans Telugu",sans-serif}
+.myspace-profile-actions button+button{background:#eef4ff;color:#315d91}
+.myspace-section-title{margin:20px 3px 11px;color:#174b35;font-size:19px;font-weight:900}
+.myspace-big-grid{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.myspace-big-card{min-height:145px;padding:14px 12px;border:2px solid #fff;border-radius:23px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:5px;text-align:left;box-shadow:0 5px 0 #dce8de,0 9px 18px #173d280d;color:#214b37}
+.myspace-big-card>span{font-size:39px;line-height:1.25}.myspace-big-card b{font-size:clamp(15px,4vw,18px);line-height:1.45}.myspace-big-card small{font-size:11px;line-height:1.55;color:#536e5e}
+.profile-tile{background:linear-gradient(145deg,#eaf8ff,#d8edff)}.id-tile{background:linear-gradient(145deg,#fff8db,#ffe5aa)}.gifts-tile{background:linear-gradient(145deg,#fff0f7,#ffd9e9)}.share-tile{background:linear-gradient(145deg,#eaf9ed,#c9ebd2)}.settings-tile{background:linear-gradient(145deg,#f1efff,#ddd7ff)}
+.myspace-panel{margin:15px 0 25px;padding:16px 13px;border:1px solid #e1ece4;border-radius:24px;background:#fff;box-shadow:0 8px 25px #173d2810}
+.myspace-panel h3{margin:0 0 12px;color:#17583d;font-size:21px;line-height:1.5}
+.myspace-field{display:grid;gap:7px;margin:12px 0}.myspace-field label{font-size:14px;font-weight:800;color:#315d42}
+.myspace-field input,.myspace-field select{width:100%;min-height:48px;border:1px solid #dce9df;border-radius:14px;padding:11px 12px;background:#fbfefb;color:#244b36;font:500 15px "Noto Sans Telugu",sans-serif}
+.myspace-choice-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.myspace-choice{min-height:58px;border:1px solid #e1ece4;border-radius:15px;background:#f8fbf8;color:#315d42;font:700 13px "Noto Sans Telugu",sans-serif;padding:9px}
+.myspace-choice.active{border:2px solid #48a36b;background:#eaf8ee;color:#17613d}
+.myspace-panel-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:16px}
+.myspace-primary,.myspace-secondary{min-height:47px;padding:10px 15px;border:0;border-radius:15px;background:#187548;color:#fff;font:800 14px "Noto Sans Telugu",sans-serif}
+.myspace-secondary{background:#eef5ff;color:#315d91}
+.myspace-id-preview{padding:17px;border-radius:22px;background:linear-gradient(145deg,#e7f7eb,#fff8df);border:2px solid #d6eadb;color:#24523a}
+.myspace-id-top{display:flex;align-items:center;gap:8px;border-bottom:1px solid #c6dfcc;padding-bottom:11px}.myspace-id-top strong{font:800 15px Poppins,sans-serif}
+.myspace-id-body{display:flex;align-items:center;gap:13px;padding:15px 0}
+.myspace-id-avatar{width:82px;height:88px;display:grid;place-items:center;border-radius:17px;background:#ffffffa8;font-size:48px}
+.myspace-id-body h4{margin:0 0 5px;font-size:19px;overflow-wrap:anywhere}.myspace-id-body p{margin:3px 0;font-size:12px;line-height:1.5}
+.myspace-id-note{font-size:11px;line-height:1.6;color:#557361}
+.myspace-gift-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}.myspace-gift{padding:15px 8px;border-radius:18px;background:#fff7e7;text-align:center}
+.myspace-gift span{display:block;font-size:35px}.myspace-gift b{font-size:14px;color:#315d42}.myspace-gift small{display:block;font-size:11px;color:#718477;margin-top:4px}
+.myspace-share-note{padding:12px;border-radius:15px;background:#fff7e7;color:#74572d;font-size:12px;line-height:1.7}
+.myspace-share-link{width:100%;min-height:44px;border:1px solid #dce9df;border-radius:12px;padding:9px;background:#f8fbf8;color:#315d42;font-size:11px;overflow-wrap:anywhere}
+.myspace-setting-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid #edf2ee;color:#315d42;font-size:14px;font-weight:700}
+.myspace-setting-row select{max-width:48%;min-height:40px;border:1px solid #dce9df;border-radius:11px;background:#fff;padding:6px;color:#315d42}
+.myspace-empty{padding:15px;border-radius:16px;background:#f4faf5;color:#557361;font-size:13px;line-height:1.7}
+@media(min-width:600px){.myspace-big-grid{grid-template-columns:repeat(3,1fr)}.myspace-panel{padding:22px}.myspace-screen{max-width:850px;margin:0 auto}}
+@media(max-width:360px){.myspace-big-card{min-height:128px;padding:11px 9px}.myspace-big-card>span{font-size:33px}.myspace-big-card b{font-size:14px}.myspace-profile-actions button{font-size:11px}.myspace-avatar{width:65px;height:65px;flex-basis:65px;font-size:40px}}

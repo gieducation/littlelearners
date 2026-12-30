@@ -329,9 +329,10 @@
 .stories-hero{padding:13px 10px 16px;border-radius:25px;background:linear-gradient(140deg,#e7f6ff,#fff4df 60%,#f9eaff);border:1px solid #e4edf1;box-shadow:0 8px 24px #1b4b3010}
 .stories-friends{display:grid;grid-template-columns:82px 1fr 82px;gap:6px;align-items:center}
 .story-character{min-width:0;text-align:center}
-.story-character img{display:block;width:100%;height:108px;object-fit:contain;filter:drop-shadow(0 4px 4px #244a3a22)}
-.suri-character img{object-position:left center;transform:scale(1.7);clip-path:inset(0 50% 0 0);width:200%;margin-left:-50%}
-.subbu-character img{object-position:right center;transform:scale(1.7);clip-path:inset(0 0 0 50%);width:200%;margin-left:-50%}
+.story-art{width:100%;height:108px;overflow:hidden;display:block}
+.story-art img{display:block;width:200%;max-width:none;height:100%;object-fit:contain;filter:drop-shadow(0 4px 4px #244a3a22)}
+.suri-character .story-art img{margin-left:0}
+.subbu-character .story-art img{margin-left:-100%}
 .story-character b{display:inline-block;margin-top:2px;padding:3px 10px;border-radius:20px;background:#fff;color:#17623f;font-size:15px}
 .story-centre{text-align:center;min-width:0}
 .story-centre>span{display:block;font-size:36px;line-height:1.15}
@@ -359,4 +360,4 @@
 .story-insight,.story-goodbad,.story-question{font-size:16px;line-height:1.8}
 .story-insight b,.story-good b,.story-care b,.story-question b{font-size:17px}
 .story-voice{font-size:14px;padding:10px 13px;border-radius:16px}
-@media(max-width:360px){.stories-friends{grid-template-columns:65px 1fr 65px}.story-character img{height:88px}.story-centre h2{font-size:17px}.story-centre p{font-size:11px}.story-category{min-height:126px}.story-category b{font-size:15px}.story-category small{font-size:11px}.story-card b{font-size:13px}}
+@media(max-width:360px){.stories-friends{grid-template-columns:65px 1fr 65px}.story-art{height:88px}.story-centre h2{font-size:17px}.story-centre p{font-size:11px}.story-category{min-height:126px}.story-category b{font-size:15px}.story-category small{font-size:11px}.story-card b{font-size:13px}}

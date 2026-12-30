@@ -507,3 +507,36 @@ body.stories-fullscreen #storyList{padding-bottom:24px}
 /* One-tap story narration speed control */
 .story-speed-button{display:inline-flex;align-items:center;justify-content:center;gap:6px;margin:0 0 12px;padding:9px 14px;min-height:40px;border:1px solid #cfe3d5;border-radius:14px;background:#f0f8f2;color:#17623f;font-family:"Noto Sans Telugu",sans-serif;font-size:13px;font-weight:800;cursor:pointer}
 .story-speed-button:active{transform:scale(.97)}
+
+/* Rhymes and songs: same full-screen, section-first experience as Stories */
+body.rhymes-fullscreen{overflow:hidden}
+body.rhymes-fullscreen .top,body.rhymes-fullscreen .footer{display:none!important}
+body.rhymes-fullscreen .app{width:100%;max-width:none;min-height:100dvh;height:100dvh;margin:0;padding:0;overflow:hidden;border-radius:0;box-shadow:none}
+body.rhymes-fullscreen #rhymesScreen{position:fixed;inset:0;z-index:31;display:block;width:100%;height:100dvh;min-height:0;overflow-y:auto;overflow-x:hidden;padding:calc(12px + env(safe-area-inset-top)) 14px calc(24px + env(safe-area-inset-bottom));background:#f7fbf7;-webkit-overflow-scrolling:touch}
+.rhymes-home-back,.rhyme-section-back,.rhyme-back{display:inline-flex;align-items:center;justify-content:center;min-height:43px;margin:0 0 12px;padding:8px 15px;border:1px solid #d6e9dc;border-radius:15px;background:#fff;color:#216343;font:700 14px "Noto Sans Telugu",sans-serif}
+.rhymes-hero{padding:16px 13px;border-radius:24px;background:linear-gradient(135deg,#e5f6ff,#fff1d7 58%,#fce8f5);border:1px solid #fff;box-shadow:0 8px 22px #214f3510}
+.rhymes-friends{display:flex;align-items:center;justify-content:space-between;gap:8px;text-align:center}
+.rhymes-friends>span{font-size:42px}.rhymes-friends h2{margin:0;color:#17583d;font-size:clamp(20px,5.4vw,27px);line-height:1.4}.rhymes-friends p{margin:4px 0 0;color:#4b6b5a;font-size:12px;line-height:1.6}
+.rhyme-category-title{margin:19px 3px 11px;color:#174b35;font-size:19px;font-weight:900}
+.rhyme-categories{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.rhyme-category{min-height:132px;border:2px solid #fff;border-radius:22px;padding:12px 9px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;box-shadow:0 5px 0 #dce8de,0 9px 18px #173d280d;color:#214b37}
+.rhyme-category>span{font-size:37px;line-height:1.2}.rhyme-category b{font-size:clamp(15px,4vw,19px);line-height:1.45}.rhyme-category small{font-size:11px;line-height:1.5;text-align:center;color:#536e5e}
+.telugu-rhyme{background:linear-gradient(145deg,#fff8db,#ffe4a0)}.english-rhyme{background:linear-gradient(145deg,#eaf5ff,#cce6ff)}.numbers-rhyme{background:linear-gradient(145deg,#eaf9ed,#bce8c8)}.habits-rhyme{background:linear-gradient(145deg,#fff0f7,#ffd5e8)}
+.rhyme-list{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:12px 0 24px}
+.rhyme-card{min-height:91px;border:1px solid #e3ece5;border-radius:18px;background:#fff;padding:10px;display:flex;align-items:center;gap:9px;text-align:left;color:#174b35;box-shadow:0 4px 13px #173d2808}
+.rhyme-card-art{flex:0 0 51px;width:51px;height:51px;border-radius:15px;display:grid;place-items:center;background:linear-gradient(145deg,#fff0c8,#dff4ff);font-size:29px}
+.rhyme-card-copy{min-width:0;display:flex;flex:1;flex-direction:column;gap:4px}.rhyme-card-copy b{font-size:13px;line-height:1.5}.rhyme-card-copy small{font-size:10px;line-height:1.45;color:#728579}
+.rhyme-arrow{font-size:24px;color:#6a9a7a}
+.rhyme-reader{padding:17px 13px 20px;border:1px solid #e1ece4;border-radius:24px;background:#fff;box-shadow:0 8px 25px #173d2810;text-align:center}
+.rhyme-big-icon{width:104px;height:104px;margin:0 auto 10px;border-radius:30px;display:grid;place-items:center;background:linear-gradient(145deg,#fff0c8,#dff4ff);font-size:65px}
+.rhyme-kind{display:inline-block;padding:4px 11px;border-radius:20px;background:#eef8f0;color:#286b46;font-size:11px;font-weight:800}
+.rhyme-reader h2{margin:9px 0 13px;color:#17583d;font-size:clamp(22px,5.5vw,28px);line-height:1.5}
+.rhyme-lyrics{padding:17px 12px;border-radius:18px;background:#fffaf0;color:#344f40;font:600 clamp(18px,4.8vw,22px)/2 "Noto Sans Telugu",sans-serif;white-space:normal}
+.rhyme-practice{margin-top:13px;padding:13px;border-radius:17px;background:#eef8f0;text-align:left;color:#315d42;font-size:14px;line-height:1.8}.rhyme-practice b{font-size:15px}.rhyme-practice p{margin:3px 0 0}
+.rhyme-actions{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin:15px 0 5px}
+.rhyme-play,.rhyme-speed{min-height:46px;padding:10px 15px;border:0;border-radius:15px;background:#e8f5eb;color:#17613d;font:800 14px "Noto Sans Telugu",sans-serif}
+.rhyme-speed{background:#eef5ff;color:#245b87}
+.rhyme-voice-note{margin:10px 0 0;color:#6a7f70;font-size:11px;line-height:1.6}
+.classic-note{padding:15px;border-radius:17px;background:#fff8e8;color:#72552d;text-align:left;font-size:15px;line-height:1.9}
+@media(min-width:600px){.rhyme-categories{grid-template-columns:repeat(4,1fr)}.rhyme-list{grid-template-columns:repeat(3,1fr)}.rhyme-reader{max-width:720px;margin:0 auto;padding:24px}}
+@media(max-width:360px){.rhyme-categories{gap:8px}.rhyme-category{min-height:119px}.rhyme-category b{font-size:14px}.rhyme-list{gap:7px}.rhyme-card{padding:8px;gap:7px}.rhyme-card-art{flex-basis:43px;width:43px;height:46px;font-size:25px}.rhyme-card-copy b{font-size:12px}.rhyme-lyrics{font-size:17px;line-height:1.9;padding:13px 9px}}

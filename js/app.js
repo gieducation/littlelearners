@@ -2,7 +2,7 @@
 const play=[["🌈","Let’s Explore","రంగులు, ఆకారాలు, బొమ్మలు","#fff0d5"],["🔤","Letter Fun","అక్షరాలతో ఆటలు","#e9efff"],["🔢","Number Fun","సంఖ్యలు నేర్చుకుందాం","#e6f7ed"],["🐘","Picture World","బొమ్మలు చూద్దాం","#ffebed"],["✍️","Little Fingers","గీతలు గీయడం","#f0eaff"],["🎵","Rhymes & Stories","పాటలు, కథలు","#e4f5fa"]];
 const nursery=[["🔠","English Alphabet","A B C నేర్చుకుందాం","#e9efff"],["అ","తెలుగు అక్షరాలు","అ ఆ ఇ ఈ","#fff0d5"],["✏️","Writing Practice","రాయడం సాధన","#f0eaff"],["🔢","Numbers & Counting","లెక్కలు నేర్చుకుందాం","#e6f7ed"],["🐦","Words & Pictures","పదాలు, బొమ్మలు","#e4f5fa"],["🎠","Play & Stories","ఆటలు, కథలు","#ffebed"]];
 const grid=document.getElementById("activities"),toast=document.getElementById("toast");let current="play",timer;
-function showToast(msg){toast.textContent=msg;toast.classList.add("show");clearTimeout(timer);timer=setTimeout(()=>toast.classList.remove("show"),1900)}
+function showToast(msg,duration=1900){toast.textContent=msg;toast.classList.add("show");clearTimeout(timer);timer=setTimeout(()=>toast.classList.remove("show"),duration)}
 function render(){const items=current==="play"?play:nursery;grid.innerHTML=items.map(([ico,title,sub,color])=>'<button class="tile" style="--tile:'+color+'"><span class="ico">'+ico+'</span><b>'+title+'</b><small>'+sub+'</small></button>').join("");document.getElementById("dashTitle").textContent=current==="play"?"Playkids ప్రపంచం":"Nursery ప్రపంచం";grid.querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>showToast("త్వరలో మనం ఈ ఆట ఆడుకుందాం! 🎈")))} function openDashboard(level){current=level;render();document.getElementById("chooseScreen").classList.add("hidden");document.getElementById("dashboard").classList.remove("hidden");window.scrollTo({top:0,behavior:"smooth"})}
 document.querySelectorAll(".level").forEach(b=>b.addEventListener("click",()=>openDashboard(b.dataset.level))); document.getElementById("switchLevel").addEventListener("click",()=>{document.getElementById("dashboard").classList.add("hidden");document.getElementById("chooseScreen").classList.remove("hidden");window.scrollTo({top:0,behavior:"smooth"})});
 function openStoriesScreen(){
@@ -168,10 +168,61 @@ renderStoryList();
 
 function updateOnline(){const el=document.getElementById("onlineStatus");const online=navigator.onLine;el.innerHTML=online?'<svg viewBox="0 0 24 24"><path d="M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0M12 20h.01"/></svg>':'<svg viewBox="0 0 24 24"><path d="M3 3 21 21M5 12.5a10 10 0 0 1 7-2.8M8.5 16a5 5 0 0 1 7 0"/></svg>';el.classList.toggle("offline",!online);el.title=online?"Online":"Offline";el.setAttribute("aria-label",el.title)}
 window.addEventListener("online",updateOnline);window.addEventListener("offline",updateOnline);updateOnline();
-window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferredInstall=e;document.getElementById("installBtn").classList.remove("hidden")});
-window.addEventListener("appinstalled",()=>{deferredInstall=null;document.getElementById("installBtn").classList.add("hidden");showToast("యాప్ ఇన్‌స్టాల్ అయింది! 🎉")});
-document.getElementById("installBtn").addEventListener("click",async()=>{if(deferredInstall){deferredInstall.prompt();await deferredInstall.userChoice;deferredInstall=null}else showToast("బ్రౌజర్ మెనూలో Add to Home screen ఎంచుకోండి")});
-if(window.matchMedia("(display-mode: standalone)").matches||navigator.standalone)document.getElementById("installBtn").classList.add("hidden");
+const installButton=document.getElementById("installBtn");
+function isAppInstalled(){
+ return window.matchMedia("(display-mode: standalone)").matches ||
+        window.matchMedia("(display-mode: fullscreen)").matches ||
+        navigator.standalone===true;
+}
+function updateInstallButton(){
+ if(installButton)installButton.classList.toggle("hidden",isAppInstalled());
+}
+window.addEventListener("beforeinstallprompt",event=>{
+ event.preventDefault();
+ deferredInstall=event;
+ updateInstallButton();
+});
+window.addEventListener("appinstalled",()=>{
+ deferredInstall=null;
+ updateInstallButton();
+ showToast("యాప్ ఇన్‌స్టాల్ అయింది! 🎉",3500);
+});
+installButton.addEventListener("click",async()=>{
+ if(isAppInstalled()){updateInstallButton();return;}
+ if(!deferredInstall){
+  const ua=navigator.userAgent||"";
+  const isIOS=/iphone|ipad|ipod/i.test(ua)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+  const isAndroid=/android/i.test(ua);
+  const help=isIOS
+   ?"Safari లో Share బటన్ నొక్కి, Add to Home Screen ఎంచుకోండి."
+   :isAndroid
+    ?"Chrome ⋮ మెనూ తెరిచి Install app లేదా Add to Home screen ఎంచుకోండి."
+    :"Browser మెనూలో Install app లేదా Add to Home screen ఎంచుకోండి.";
+  showToast(help,5500);
+  return;
+ }
+ const installEvent=deferredInstall;
+ deferredInstall=null;
+ try{
+  await installEvent.prompt();
+  const choice=await installEvent.userChoice;
+  if(choice&&choice.outcome==="accepted"){
+   showToast("ఇన్‌స్టాల్ ప్రక్రియ ప్రారంభమైంది…",3500);
+  }else{
+   showToast("ఇన్‌స్టాల్ చేయాలనిపించినప్పుడు మళ్లీ Install నొక్కండి.",4000);
+  }
+ }catch(error){
+  showToast("Browser మెనూలో Install app ఎంచుకోండి.",4500);
+ }
+ updateInstallButton();
+});
+updateInstallButton();
+if("serviceWorker" in navigator && (location.protocol==="https:"||location.hostname==="localhost")){
+ window.addEventListener("load",()=>{
+  navigator.serviceWorker.register("./service-worker.js",{scope:"./"})
+   .catch(error=>console.warn("Service worker registration failed:",error));
+ });
+}
 document.getElementById("soundBtn").addEventListener("click",()=>{appMuted=!appMuted;if(appMuted&&"speechSynthesis" in window){voiceRun++;window.speechSynthesis.cancel();stopStoryVoice();}const b=document.getElementById("soundBtn");b.innerHTML=appMuted?'<svg viewBox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4zM16 9l5 6m0-6-5 6"/></svg>':'<svg viewBox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4zM15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>';b.classList.toggle("muted",appMuted);showToast(appMuted?"శబ్దం ఆఫ్‌లో ఉంది":"శబ్దం ఆన్‌లో ఉంది 🔊")});
 const brandModal=document.getElementById("brandModal");document.getElementById("signatureBtn").addEventListener("click",()=>brandModal.classList.remove("hidden"));document.getElementById("closeBrand").addEventListener("click",()=>brandModal.classList.add("hidden"));brandModal.addEventListener("click",e=>{if(e.target===brandModal)brandModal.classList.add("hidden")});document.addEventListener("keydown",e=>{if(e.key==="Escape")brandModal.classList.add("hidden")});
 render();

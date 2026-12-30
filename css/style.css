@@ -496,3 +496,9 @@ body.stories-fullscreen #storiesScreen{
   color:#216343;
   font:700 14px "Noto Sans Telugu",sans-serif;
 }
+
+/* Each story category opens as its own focused full-screen section */
+.story-section-back{display:inline-flex;align-items:center;justify-content:center;min-height:44px;margin:0 0 14px;padding:9px 16px;border:1px solid #d8eadf;border-radius:15px;background:#fff;color:#216343;font:700 14px "Noto Sans Telugu",sans-serif;box-shadow:0 4px 12px rgba(35,92,58,.07)}
+body.stories-fullscreen #storyBrowse{min-height:100%;padding-bottom:24px}
+body.stories-fullscreen #storyListTitle{margin-top:8px}
+body.stories-fullscreen #storyList{padding-bottom:24px}

@@ -36,18 +36,22 @@ document.querySelectorAll(".nav button").forEach(b=>b.addEventListener("click",(
  const tab=b.dataset.tab;
  document.getElementById("dashboard").classList.add("hidden");
  if(tab==="home"){
-  document.body.classList.remove("stories-fullscreen");
+  document.body.classList.remove("stories-fullscreen","rhymes-fullscreen");
   document.getElementById("storiesScreen").classList.add("hidden");
+  document.getElementById("rhymesScreen").classList.add("hidden");
   document.getElementById("chooseScreen").classList.remove("hidden");
   window.scrollTo({top:0,behavior:"smooth"});
  }else if(tab==="stories"){
+  document.body.classList.remove("rhymes-fullscreen");
+  document.getElementById("rhymesScreen").classList.add("hidden");
   openStoriesScreen();
  }else if(tab==="rhymes"){
   document.body.classList.remove("stories-fullscreen");
   window.openRhymesScreen();
  }else if(tab==="myspace"){
-  document.body.classList.remove("stories-fullscreen");
+  document.body.classList.remove("stories-fullscreen","rhymes-fullscreen");
   document.getElementById("storiesScreen").classList.add("hidden");
+  document.getElementById("rhymesScreen").classList.add("hidden");
   document.getElementById("chooseScreen").classList.remove("hidden");
   showToast("నా బుల్లి ప్రపంచం త్వరలో సిద్ధమవుతుంది! 🌟");
  }

@@ -82,6 +82,23 @@
   <div id="storyReader" class="hidden"></div>
 </section>
 
+<section id="rhymesScreen" class="hidden rhymes-screen">
+ <button class="rhymes-home-back" id="rhymesHomeBack">← ఆరంభానికి వెళ్దాం</button>
+ <div class="rhymes-hero"><div class="rhymes-friends"><span>🦜</span><div><h2>మన పాటల ప్రపంచం</h2><p>సూరి, సుబ్బుతో వింటూ… పాడుతూ… నేర్చుకుందాం!</p></div><span>🎵</span></div></div>
+ <div id="rhymeBrowse">
+  <div class="rhyme-category-title" id="rhymeCategoryTitle">మన పాటల నాలుగు విభాగాలు</div>
+  <div class="rhyme-categories" id="rhymeCategories">
+   <button class="rhyme-category telugu-rhyme" data-rhyme-cat="telugu"><span>🎶</span><b>తెలుగు పాటలు</b><small>చిన్ననాటి పాటలు, కొత్త గేయాలు</small></button>
+   <button class="rhyme-category english-rhyme" data-rhyme-cat="english"><span>🌟</span><b>English Rhymes</b><small>Listen and say</small></button>
+   <button class="rhyme-category numbers-rhyme" data-rhyme-cat="numbers"><span>🔢</span><b>అంకెల పాటలు</b><small>Numbers and shapes</small></button>
+   <button class="rhyme-category habits-rhyme" data-rhyme-cat="habits"><span>💛</span><b>మంచి అలవాట్లు</b><small>Good habits and kindness</small></button>
+  </div>
+  <button class="rhyme-section-back hidden" id="rhymeSectionBack">← పాటల విభాగాలు</button>
+  <div class="rhyme-category-title" id="rhymeListTitle">మీకు నచ్చిన పాటల విభాగాన్ని ఎంచుకోండి</div>
+  <div class="rhyme-list" id="rhymeList"></div>
+ </div>
+ <div id="rhymeReader" class="hidden"></div>
+</section>
 <section id="dashboard" class="hidden">\n<div class="dash-top"><h2 id="dashTitle">Playkids ప్రపంచం</h2><button class="switch-level" id="switchLevel">⇄ క్లాస్ మార్చు</button></div>\n<div class="dash-welcome"><b>హాయ్ చిన్నారి!</b><p>ఆడుతూ, పాడుతూ, సరదాగా నేర్చుకుందాం.</p></div>\n<div class="section-head"><h2>ఈరోజు ఏం చేద్దాం?</h2></div>
 <section class="grid" id="activities">
 <button class="tile" style="--tile:#fff0d5"><span class="ico">🌈</span><b>Let’s Explore</b><small>రంగులు, ఆకారాలు, బొమ్మలు</small></button>
@@ -97,6 +114,8 @@
 <div class="brand-modal hidden" id="brandModal" role="dialog" aria-modal="true" aria-labelledby="brandTitle"><div class="brand-modal-card"><button class="brand-modal-close" id="closeBrand" aria-label="Close">×</button><div class="brand-mark">GI</div><h2 id="brandTitle">మీ పాఠశాల డిజిటల్ అవసరాల కోసం</h2><p>మీ పాఠశాల కోసం వెబ్‌సైట్లు, యాప్స్ మరియు సృజనాత్మక డిజిటల్ పరిష్కారాలను రూపొందించుకుందాం.</p><strong>GI Creative Space</strong><p class="tagline">మీ ఆలోచనలకు డిజిటల్ రూపం<br>Inspired by Godavari</p></div></div>
 <div class="toast" id="toast" role="status"></div>
 <script src="js/story-data.js"></script>
+<script src="js/rhyme-data.js"></script>
+<script src="js/rhymes.js"></script>
 <script src="js/app.js"></script>
 </body>
 </html>

@@ -1,0 +1,26 @@
+{
+  "name": "మన డిజిటల్ అంగన్వాడీ | Digital Anganwadi",
+  "short_name": "Digital Anganwadi",
+  "description": "సూరి, సుబ్బుతో ఆడుతూ పాడుతూ నేర్చుకుందాం.",
+  "lang": "te",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f8fbf8",
+  "theme_color": "#f5fbf6",
+  "icons": [
+    {
+      "src": "./assets/icons/anganwadi.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "./assets/icons/anganwadi.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
+    }
+  ]
+}

@@ -279,6 +279,19 @@
   .level small{font-size:9px}
 }
 
+
+/* Precise half-image crop: left Suri and right Subbu from the shared artwork */
+.friend-art{isolation:isolate}
+.friend-art img{width:200%;height:100%;object-fit:fill;max-width:none;display:block}
+.suri-side .friend-art img{left:0;right:auto;object-position:left center}
+.subbu-side .friend-art img{right:0;left:auto;object-position:right center}
+/* Daily dialogue readability */
+.talk-bubble span{font-size:clamp(10px,2.8vw,13px);line-height:1.55;min-height:42px}
+.talk-bubble b{font-size:clamp(13px,3vw,15px)}
+.voice-play{min-height:34px;padding:6px 12px;display:inline-flex;align-items:center;justify-content:center;gap:5px;font-size:11px}
+.voice-play svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.day-chip{display:inline-flex;align-items:center;gap:5px;margin-top:5px;padding:3px 10px;border-radius:20px;background:#ffffffd9;border:1px solid #fff;color:#176344;font-size:10px;font-weight:800}
+@media(max-height:680px){.talk-bubble span{font-size:10px;min-height:30px}.voice-play{min-height:29px;padding:4px 9px}}
 </style>
 </head>
 <body>
@@ -289,8 +302,8 @@
   <div class="scene-sky" aria-hidden="true"><span class="sun"></span><span class="cloud cloud-one"></span><span class="cloud cloud-two"></span><span class="bird">⌁</span></div>
   <div class="welcome-copy"><span class="welcome-tag">🌈 మన డిజిటల్ అంగన్వాడీ</span><h1>హాయ్ చిన్నారులూ!</h1><p>మన అంగన్వాడీకి స్వాగతం!</p></div>
   <div class="talk-row">
-    <div class="talk-bubble suri-talk"><b>సూరి</b><span>రండి చిన్నారులూ! సరదాగా నేర్చుకుందాం!</span><button class="voice-play" data-say="హాయ్ చిన్నారులూ! మన డిజిటల్ అంగన్‌వాడీకి స్వాగతం! రండి, ఆడుతూ పాడుతూ కొత్త విషయాలు నేర్చుకుందాం." aria-label="సూరి మాట వినండి"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4zM15.5 8.5a5 5 0 0 1 0 7"/></svg><span>వినండి</span></button></div>
-    <div class="talk-bubble subbu-talk"><b>సుబ్బు</b><span>ఆడుదాం, పాడుదాం! ఆనందంగా నేర్చుకుందాం!</span><button class="voice-play" data-say="హాయ్ చిన్నారి మిత్రులారా! మనమంతా కలిసి ఆడుకుందాం, పాడుకుందాం, ఆనందంగా నేర్చుకుందాం!" aria-label="సుబ్బు మాట వినండి"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4zM15.5 8.5a5 5 0 0 1 0 7"/></svg><span>వినండి</span></button></div>
+    <div class="talk-bubble suri-talk"><b>సూరి</b><span id="suriDialogue">రండి చిన్నారులూ! సరదాగా నేర్చుకుందాం!</span><button class="voice-play suri-play" data-role="suri" aria-label="సూరి మాట వినండి"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4zM15.5 8.5a5 5 0 0 1 0 7"/></svg><span>వినండి</span></button></div>
+    <div class="talk-bubble subbu-talk"><b>సుబ్బు</b><span id="subbuDialogue">ఆడుదాం, పాడుదాం! ఆనందంగా నేర్చుకుందాం!</span><button class="voice-play subbu-play" data-role="subbu" aria-label="సుబ్బు మాట వినండి"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4zM15.5 8.5a5 5 0 0 1 0 7"/></svg><span>వినండి</span></button></div>
   </div>
   <div class="character-stage anganwadi-stage">
     <div class="side-friend suri-side"><div class="friend-art"><img src="data:image/webp;base64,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" alt="సూరి" /></div><span>సూరి</span></div>
@@ -343,9 +356,24 @@ document.querySelectorAll(".level").forEach(b=>b.addEventListener("click",()=>op
 document.querySelectorAll(".nav button").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".nav button").forEach(x=>x.classList.toggle("active",x===b));const tab=b.dataset.tab;if(tab==="home"){document.getElementById("dashboard").classList.add("hidden");document.getElementById("chooseScreen").classList.remove("hidden");window.scrollTo({top:0,behavior:"smooth"});}else if(tab==="stories"){showToast("మన మంచి కథల ప్రపంచం త్వరలో వస్తుంది! 📖");}else if(tab==="rhymes"){showToast("తెలుగు, English పాటలు త్వరలో వస్తాయి! 🎵");}else if(tab==="myspace"){showToast("నా బుల్లి ప్రపంచం త్వరలో సిద్ధమవుతుంది! 🌟");}}));
 let appMuted=false, deferredInstall=null;
 
-/* Friendly Telugu voice dialogue: starts after a child taps Listen */
-function speakDialogue(message){if(appMuted){showToast("ముందుగా Speaker ఆన్ చేయండి 🔊");return}if(!("speechSynthesis" in window)){showToast("ఈ బ్రౌజర్‌లో voice అందుబాటులో లేదు");return}window.speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(message);u.lang="te-IN";u.rate=.88;u.pitch=1.08;const telugu=window.speechSynthesis.getVoices().find(v=>/^te[-_]/i.test(v.lang));if(telugu)u.voice=telugu;window.speechSynthesis.speak(u)}
-document.querySelectorAll(".voice-play").forEach(b=>b.addEventListener("click",()=>speakDialogue(b.dataset.say)));
+/* Seven-day Telugu welcome cycle. Suri speaks first; Subbu follows automatically. */
+const weeklyDialogues=[
+ {day:"సోమవారం",suri:"హాయ్ చిన్నారులూ! కొత్త వారం వచ్చేసింది. ఈ రోజు కొత్త విషయాలు నేర్చుకోవడానికి సిద్ధమా?",subbu:"యే! నేను సిద్ధం! రండి ఫ్రెండ్స్… ఆనందంగా ఆడుకుందాం, నేర్చుకుందాం!"},
+ {day:"మంగళవారం",suri:"చిన్నారులూ! మన చుట్టూ ఎన్ని రంగులు చూశారా? ఎరుపు, పసుపు, ఆకుపచ్చ… మీకు ఏ రంగు ఇష్టం?",subbu:"నాకు అన్ని రంగులూ ఇష్టమే! రండి… రంగుల బొమ్మలతో ఆడుకుందాం!"},
+ {day:"బుధవారం",suri:"హలో పిల్లలూ! ఈ రోజు మనం అక్షరాలతో స్నేహం చేద్దామా? అ… ఆ… ఇ… ఈ…",subbu:"నేను కూడా చెబుతాను! అక్షరాలు పలుకుదాం, కొత్త పదాలు తెలుసుకుందాం!"},
+ {day:"గురువారం",suri:"చిన్నారులూ! ఒకటి, రెండు, మూడు… మనం కలిసి లెక్కపెడదామా?",subbu:"తప్పకుండా! వేళ్లతో లెక్కపెడదాం. ఆటల్లో సంఖ్యలు నేర్చుకుందాం!"},
+ {day:"శుక్రవారం",suri:"హాయ్ పిల్లలూ! ఈ రోజు చక్కని పాటలు పాడుదామా? మంచి కథలు విందామా?",subbu:"వావ్! నాకు కథలంటే చాలా ఇష్టం. రండి… పాటలతో సందడి చేద్దాం!"},
+ {day:"శనివారం",suri:"హలో చిన్నారులూ! ఈ రోజు బొమ్మలు, ఆకారాలు, సరదా ఆటలతో ఆడుకుందామా?",subbu:"నేను రెడీ! ఆడుతూ కొత్త విషయాలు తెలుసుకుందాం. భలే సరదాగా ఉంటుంది!"},
+ {day:"ఆదివారం",suri:"శుభోదయం చిన్నారులూ! ఈ రోజు మనం మంచి మాటలు తెలుసుకుందాం. అందరితో ప్రేమగా, మంచిగా ఉందాం!",subbu:"అవును! నవ్వుతూ ఉండాలి, అందరికీ సహాయం చేయాలి. అందరికీ ఆనందం పంచాలి!"}
+];
+const dayIndex=(new Date().getDay()+6)%7;const todayDialogue=weeklyDialogues[dayIndex];
+document.getElementById("suriDialogue").textContent=todayDialogue.suri;
+document.getElementById("subbuDialogue").textContent=todayDialogue.subbu;
+const dayChip=document.createElement("span");dayChip.className="day-chip";dayChip.textContent="☀️ ఈ రోజు: "+todayDialogue.day;document.querySelector(".welcome-copy").appendChild(dayChip);
+let voiceRun=0;
+function makeTeluguUtterance(message,onDone){const u=new SpeechSynthesisUtterance(message);u.lang="te-IN";u.rate=.88;u.pitch=1.08;const telugu=window.speechSynthesis.getVoices().find(v=>/^te[-_]/i.test(v.lang));if(telugu)u.voice=telugu;if(onDone)u.onend=onDone;return u}
+function speakDialogue(role){if(appMuted){showToast("ముందుగా Speaker ఆన్ చేయండి 🔊");return}if(!("speechSynthesis" in window)){showToast("ఈ బ్రౌజర్‌లో voice అందుబాటులో లేదు");return}const run=++voiceRun;window.speechSynthesis.cancel();if(role==="suri"){const first=makeTeluguUtterance(todayDialogue.suri,()=>{if(run!==voiceRun||appMuted)return;const pause=setTimeout(()=>{if(run===voiceRun&&!appMuted)window.speechSynthesis.speak(makeTeluguUtterance(todayDialogue.subbu));},450);});window.speechSynthesis.speak(first)}else{window.speechSynthesis.speak(makeTeluguUtterance(todayDialogue.subbu))}}
+document.querySelectorAll(".voice-play").forEach(b=>b.addEventListener("click",()=>speakDialogue(b.dataset.role)));
 
 function updateOnline(){const el=document.getElementById("onlineStatus");const online=navigator.onLine;el.innerHTML=online?'<svg viewBox="0 0 24 24"><path d="M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0M12 20h.01"/></svg>':'<svg viewBox="0 0 24 24"><path d="M3 3 21 21M5 12.5a10 10 0 0 1 7-2.8M8.5 16a5 5 0 0 1 7 0"/></svg>';el.classList.toggle("offline",!online);el.title=online?"Online":"Offline";el.setAttribute("aria-label",el.title)}
 window.addEventListener("online",updateOnline);window.addEventListener("offline",updateOnline);updateOnline();
@@ -353,7 +381,7 @@ window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferredIns
 window.addEventListener("appinstalled",()=>{deferredInstall=null;document.getElementById("installBtn").classList.add("hidden");showToast("యాప్ ఇన్‌స్టాల్ అయింది! 🎉")});
 document.getElementById("installBtn").addEventListener("click",async()=>{if(deferredInstall){deferredInstall.prompt();await deferredInstall.userChoice;deferredInstall=null}else showToast("బ్రౌజర్ మెనూలో Add to Home screen ఎంచుకోండి")});
 if(window.matchMedia("(display-mode: standalone)").matches||navigator.standalone)document.getElementById("installBtn").classList.add("hidden");
-document.getElementById("soundBtn").addEventListener("click",()=>{appMuted=!appMuted;if(appMuted&&"speechSynthesis" in window)window.speechSynthesis.cancel();const b=document.getElementById("soundBtn");b.innerHTML=appMuted?'<svg viewBox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4zM16 9l5 6m0-6-5 6"/></svg>':'<svg viewBox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4zM15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>';b.classList.toggle("muted",appMuted);showToast(appMuted?"శబ్దం ఆఫ్‌లో ఉంది":"శబ్దం ఆన్‌లో ఉంది 🔊")});
+document.getElementById("soundBtn").addEventListener("click",()=>{appMuted=!appMuted;if(appMuted&&"speechSynthesis" in window){voiceRun++;window.speechSynthesis.cancel();}const b=document.getElementById("soundBtn");b.innerHTML=appMuted?'<svg viewBox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4zM16 9l5 6m0-6-5 6"/></svg>':'<svg viewBox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4zM15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>';b.classList.toggle("muted",appMuted);showToast(appMuted?"శబ్దం ఆఫ్‌లో ఉంది":"శబ్దం ఆన్‌లో ఉంది 🔊")});
 const brandModal=document.getElementById("brandModal");document.getElementById("signatureBtn").addEventListener("click",()=>brandModal.classList.remove("hidden"));document.getElementById("closeBrand").addEventListener("click",()=>brandModal.classList.add("hidden"));brandModal.addEventListener("click",e=>{if(e.target===brandModal)brandModal.classList.add("hidden")});document.addEventListener("keydown",e=>{if(e.key==="Escape")brandModal.classList.add("hidden")});
 render();
 </script>

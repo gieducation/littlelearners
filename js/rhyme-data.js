@@ -1,0 +1,21 @@
+window.rhymeCategories={telugu:"తెలుగు చిన్నారి పాటలు",english:"English Rhymes",numbers:"అంకెల పాటలు",habits:"మంచి అలవాట్ల పాటలు"};
+window.rhymeSongs=[
+{cat:"telugu",title:"చిట్టి చిలకమ్మ",icon:"🦜",kind:"classic",note:"మన చిన్ననాటి సంప్రదాయ బాలల పాట. పూర్తి పదాలు, సరైన రాగం కోసం ధృవీకరించిన పాట సంచికను జోడించాలి."},
+{cat:"telugu",title:"చందమామ రావే",icon:"🌙",kind:"classic",note:"మన చిన్ననాటి జానపద బాలల పాట. పూర్తి పదాలు, సరైన రాగం కోసం ధృవీకరించిన పాట సంచికను జోడించాలి."},
+{cat:"telugu",title:"చిట్టి చిట్టి పాపాయి",icon:"👶",kind:"classic",note:"చిన్నారుల సంప్రదాయ పాట. పూర్తి పదాలు, సరైన రాగం కోసం ధృవీకరించిన పాట సంచికను జోడించాలి."},
+{cat:"telugu",title:"చుక్ చుక్ రైలు వస్తుంది",icon:"🚂",kind:"classic",note:"పిల్లలు ఆటల్లో పాడుకునే సంప్రదాయ పాట. పూర్తి పదాలు, సరైన రాగం కోసం ధృవీకరించిన పాట సంచికను జోడించాలి."},
+{cat:"telugu",title:"రంగుల సీతాకోకచిలుక",icon:"🦋",lang:"te-IN",lyrics:"రంగుల రంగుల సీతాకోకా,\nరెక్కలాడే సీతాకోకా!\nపూల దగ్గర ఆడుకుందాం,\nపాట పాడుతూ నవ్వుకుందాం!\nఎరుపు పసుపు నీలం చూడు,\nప్రకృతి ఇచ్చిన రంగులు చూడు!",practice:"పాటలో చెప్పిన రంగులను బొమ్మల్లో వెతుకుదాం."},
+{cat:"telugu",title:"చప్పట్లు కొడదాం",icon:"👏",lang:"te-IN",lyrics:"చప్పట్లు కొడదాం చప్పట్లు,\nచిన్నగా కొడదాం చప్పట్లు!\nఒకటి రెండు మూడు నాలుగు,\nనవ్వుతూ ఆడే ఆట బాగు!",practice:"పాటతో పాటు నెమ్మదిగా చప్పట్లు కొడదాం."},
+{cat:"telugu",title:"మన చిన్న తోట",icon:"🌱",lang:"te-IN",lyrics:"మన చిన్న తోటలో మొక్కలు,\nఆకుపచ్చని చిగుళ్లు!\nనీళ్లు పోసి పెంచుదాం,\nపూల నవ్వులు చూద్దాం!",practice:"ఒక మొక్కను చూపించి దాని ఆకును గమనిద్దాం."},
+{cat:"english",title:"Hello, Little Friends",icon:"👋",lang:"en-IN",lyrics:"Hello, hello, little friends,\nWave your hands and smile again.\nClap your hands, one, two, three,\nCome and sing along with me!",practice:"Wave, clap and say hello."},
+{cat:"english",title:"Little Star",icon:"⭐",lang:"en-IN",lyrics:"Little star up in the sky,\nShining softly way up high.\nBlink, blink, lovely light,\nGood morning star, good night!",practice:"Point to a star picture and say star."},
+{cat:"english",title:"The Happy Bus",icon:"🚌",lang:"en-IN",lyrics:"Here comes our happy bus,\nCome and sing along with us.\nWheels go round, friends say hi,\nWave your hands as we pass by!",practice:"Move your hands like turning wheels."},
+{cat:"english",title:"Rain, Little Rain",icon:"🌧️",lang:"en-IN",lyrics:"Rain drops falling, tap, tap, tap,\nLittle puddles, clap, clap, clap.\nClouds move slowly through the sky,\nWatch the birds go flying by!",practice:"Tap fingers softly like raindrops."},
+{cat:"numbers",title:"ఒకటి నుంచి ఐదు",icon:"🔢",lang:"te-IN",lyrics:"ఒకటి చిన్న సూర్యుడు,\nరెండు కళ్లతో చూద్దాం!\nమూడు రంగుల పూలు,\nనాలుగు వైపులా చూద్దాం!\nఐదు వేళ్లు చూపించి,\nకలిసి లెక్కపెడదాం!",practice:"వేళ్లతో ఒకటి నుంచి ఐదు వరకు చూపిద్దాం."},
+{cat:"numbers",title:"One to Ten",icon:"🔟",lang:"en-IN",lyrics:"One, two, three, look at me,\nFour, five, six, happy as can be.\nSeven, eight, nine, count again,\nTen little fingers, say it again!",practice:"Count your fingers from one to ten."},
+{cat:"numbers",title:"ఆకారాల ఆట",icon:"🔺",lang:"te-IN",lyrics:"గుండ్రంగా బంతి ఉంది,\nచతురస్రం కిటికీ ఉంది.\nత్రిభుజం పైకప్పు చూడు,\nఆకారాలు గుర్తుపట్టు!",practice:"వృత్తం, చతురస్రం, త్రిభుజం బొమ్మలు గుర్తిద్దాం."},
+{cat:"habits",title:"చేతులు కడుక్కుందాం",icon:"🧼",lang:"te-IN",lyrics:"నీళ్లతో చేతులు తడిపి,\nసబ్బుతో నురుగు చేసి,\nవేళ్ల మధ్య శుభ్రం చేసి,\nకడిగి తుడుచుకుందాం!",practice:"పెద్దల సహాయంతో చేతులు కడుక్కునే క్రమం గుర్తుచేసుకుందాం."},
+{cat:"habits",title:"పంచుకుని ఆడుదాం",icon:"🧸",lang:"te-IN",lyrics:"బొమ్మలన్నీ మనవేనా?\nపంచుకుంటే ఆనందమేనా!\nనీ వంతు, నా వంతు,\nకలిసి ఆడితే సరదా ఎంతో!",practice:"ఆటబొమ్మను స్నేహితుడితో పంచుకుందాం."},
+{cat:"habits",title:"మొక్కను ప్రేమిద్దాం",icon:"🌳",lang:"te-IN",lyrics:"చిన్న మొక్కను నాటుదాం,\nచల్లని నీళ్లు పోద్దాం.\nచెట్టు పెరిగి నీడనిస్తే,\nమనమంతా ఆనందిద్దాం!",practice:"మొక్కలకు నీళ్లు పోయడం గురించి మాట్లాడుకుందాం."},
+{cat:"habits",title:"మంచి మాటలు",icon:"💛",lang:"te-IN",lyrics:"దయచేసి అని అడుగుదాం,\nధన్యవాదాలు చెప్పుదాం.\nక్షమించండి అనడం నేర్చుకుందాం,\nమంచి మాటలతో మెలుగుదాం!",practice:"దయచేసి, ధన్యవాదాలు అనే మాటలు పలుకుదాం."}
+];

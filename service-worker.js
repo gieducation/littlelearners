@@ -1,9 +1,12 @@
-const CACHE_NAME = "digital-anganwadi-v2";
+const CACHE_NAME = "digital-anganwadi-v3";
 const APP_SHELL = [
   "./",
   "./index.html",
   "./css/style.css",
   "./js/story-data.js",
+  "./js/rhyme-data.js",
+  "./js/rhymes.js",
+  "./js/myspace.js",
   "./js/app.js",
   "./manifest.webmanifest",
   "./assets/icons/anganwadi.svg"

@@ -57,6 +57,50 @@
 .anganwadi-extra{margin:15px 1px 0;padding:13px;border:1px solid #e0eee3;border-radius:20px;background:#ffffffdc;box-shadow:0 5px 16px #1d50300a}.extra-heading{font-size:14px;font-weight:900;color:#17583a;margin:0 2px 9px}.extra-items{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}.extra-item{min-width:0;border:1px solid #e6eee8;border-radius:14px;background:#f8fcf8;padding:10px 4px;color:#315e43;font-size:20px}.extra-item b{display:block;font-size:10px;margin-top:5px;line-height:1.4}.extra-item:active{transform:scale(.97)}
 
 .brand{min-width:0;gap:8px}.brand>div:last-child{min-width:0}.brand b{display:block;white-space:nowrap;font-size:clamp(10px,3.1vw,13px);letter-spacing:.1px}.brand small{display:block;white-space:nowrap;font:700 9px Poppins,sans-serif;letter-spacing:.8px;color:#54836a;margin-top:2px}.top-actions{flex-shrink:0;gap:5px}
+
+/* Compact, no-scroll welcome layout: characters + level choices only */
+@media(max-height:760px){
+  body:has(#chooseScreen:not(.hidden)){overflow:hidden}
+  .app{height:100dvh;min-height:0;padding:0 12px 112px;overflow:hidden}
+  .top{padding-top:6px;padding-bottom:6px;min-height:53px}
+  .logo{width:38px;height:38px}
+  .top-action{height:35px;width:35px;min-width:35px}
+  .top-action.install{width:auto;padding:0 9px}
+  .welcome-scene{margin:6px 0 0;padding:9px 9px 8px;border-radius:23px}
+  .welcome-tag{padding:4px 10px;font-size:9px}
+  .welcome-copy h1{font-size:clamp(21px,5.5vw,28px);margin:4px 0 0;line-height:1.2}
+  .welcome-copy p{font-size:11px}
+  .talk-row{gap:6px;margin-top:7px}
+  .talk-bubble{min-height:75px;padding:7px 8px;border-radius:15px}
+  .talk-bubble b{font-size:11px;margin-bottom:1px}
+  .talk-bubble span{font-size:9px;line-height:1.35;min-height:25px}
+  .voice-play{margin-top:3px;padding:3px 7px;font-size:9px}
+  .character-stage{height:clamp(92px,17vh,132px);margin-top:0}
+  .welcome-friends{height:100%;width:min(100%,245px)}
+  .school-building{height:58px;bottom:7px;width:62%;font-size:9px}
+  .school-building:before{top:-17px;height:18px}
+  .school-building small{font-size:8px}
+  .stage-flower{bottom:4px;font-size:18px}
+  .choose-title{margin:6px 3px 6px;font-size:13px}
+  .choose-title small{display:none}
+  .levels{gap:8px}
+  .level{min-height:clamp(88px,13vh,108px);padding:7px 5px 9px;border-radius:17px}
+  .level-art{font-size:19px;margin-bottom:1px}
+  .level b{font-size:17px}
+  .level strong{font-size:11px}
+  .level small{font-size:9px;margin-top:2px}
+  .level-go{width:22px;height:22px;right:6px;bottom:5px;font-size:13px}
+  .little-message{margin:7px 0 0;font-size:10px}
+}
+@media(max-height:600px){
+  .talk-bubble{min-height:65px}
+  .talk-bubble span{min-height:20px}
+  .character-stage{height:clamp(75px,14vh,95px)}
+  .level{min-height:78px}
+  .level-art{font-size:16px}
+  .little-message{margin-top:4px}
+}
+
 </style>
 </head>
 <body>
@@ -76,7 +120,7 @@
     <button class="level play-card" data-level="play"><span class="level-art">🧸 🧩 🔤</span><b>Playkids</b><strong>2 – 3 Years</strong><small>ఆడుతూ ఆనందంగా నేర్చుకుందాం</small><span class="level-go">➜</span></button>
     <button class="level nursery-card" data-level="nursery"><span class="level-art">🎒 📚 🖍️</span><b>Nursery</b><strong>3 – 4 Years</strong><small>చదువుతూ కొత్తవి తెలుసుకుందాం</small><span class="level-go">➜</span></button>
   </div>
-  <div class="anganwadi-extra"><div class="extra-heading">మన అంగన్వాడీలో…</div><div class="extra-items"><button class="extra-item" data-extra="పాటలు, కథలు త్వరలో అందుబాటులోకి వస్తాయి!">🎵<b>పాటలు – కథలు</b></button><button class="extra-item" data-extra="ఆటలు, బొమ్మల ప్రపంచం త్వరలో వస్తుంది!">🧩<b>ఆటలు – బొమ్మలు</b></button><button class="extra-item" data-extra="తల్లిదండ్రుల కోసం ప్రత్యేక విభాగం త్వరలో వస్తుంది!">👨‍👩‍👧<b>తల్లిదండ్రులకు</b></button></div></div><div class="little-message">⭐ చిన్న చిన్న అడుగులు… చక్కని ఎదుగుదల!</div>
+  <div class="little-message">⭐ చిన్న చిన్న అడుగులు… చక్కని ఎదుగుదల!</div>
 </section>
 </section>
 <section id="dashboard" class="hidden">\n<div class="dash-top"><h2 id="dashTitle">Playkids ప్రపంచం</h2><button class="switch-level" id="switchLevel">⇄ క్లాస్ మార్చు</button></div>\n<div class="dash-welcome"><b>హాయ్ చిన్నారి!</b><p>ఆడుతూ, పాడుతూ, సరదాగా నేర్చుకుందాం.</p></div>\n<div class="section-head"><h2>ఈరోజు ఏం చేద్దాం?</h2></div>
@@ -99,7 +143,7 @@ const nursery=[["🔠","English Alphabet","A B C నేర్చుకుంద�
 const grid=document.getElementById("activities"),toast=document.getElementById("toast");let current="play",timer;
 function showToast(msg){toast.textContent=msg;toast.classList.add("show");clearTimeout(timer);timer=setTimeout(()=>toast.classList.remove("show"),1900)}
 function render(){const items=current==="play"?play:nursery;grid.innerHTML=items.map(([ico,title,sub,color])=>'<button class="tile" style="--tile:'+color+'"><span class="ico">'+ico+'</span><b>'+title+'</b><small>'+sub+'</small></button>').join("");document.getElementById("dashTitle").textContent=current==="play"?"Playkids ప్రపంచం":"Nursery ప్రపంచం";grid.querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>showToast("త్వరలో మనం ఈ ఆట ఆడుకుందాం! 🎈")))} function openDashboard(level){current=level;render();document.getElementById("chooseScreen").classList.add("hidden");document.getElementById("dashboard").classList.remove("hidden");window.scrollTo({top:0,behavior:"smooth"})}
-document.querySelectorAll(".level").forEach(b=>b.addEventListener("click",()=>openDashboard(b.dataset.level))); document.querySelectorAll(".extra-item").forEach(b=>b.addEventListener("click",()=>showToast(b.dataset.extra))); document.getElementById("switchLevel").addEventListener("click",()=>{document.getElementById("dashboard").classList.add("hidden");document.getElementById("chooseScreen").classList.remove("hidden");window.scrollTo({top:0,behavior:"smooth"})});
+document.querySelectorAll(".level").forEach(b=>b.addEventListener("click",()=>openDashboard(b.dataset.level))); document.getElementById("switchLevel").addEventListener("click",()=>{document.getElementById("dashboard").classList.add("hidden");document.getElementById("chooseScreen").classList.remove("hidden");window.scrollTo({top:0,behavior:"smooth"})});
 document.querySelectorAll(".nav button").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".nav button").forEach(x=>x.classList.toggle("active",x===b));const tab=b.dataset.tab;if(tab==="home"){document.getElementById("dashboard").classList.add("hidden");document.getElementById("chooseScreen").classList.remove("hidden");window.scrollTo({top:0,behavior:"smooth"});}else if(tab==="stories"){showToast("మన మంచి కథల ప్రపంచం త్వరలో వస్తుంది! 📖");}else if(tab==="rhymes"){showToast("తెలుగు, English పాటలు త్వరలో వస్తాయి! 🎵");}else if(tab==="myspace"){showToast("నా బుల్లి ప్రపంచం త్వరలో సిద్ధమవుతుంది! 🌟");}}));
 let appMuted=false, deferredInstall=null;
 

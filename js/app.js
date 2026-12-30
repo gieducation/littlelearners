@@ -88,7 +88,7 @@ function renderStoryList(){
  const data=littleStories.map((x,i)=>({x,i})).filter(({x})=>activeStoryCategory==="all"||x[0]===activeStoryCategory);
  document.getElementById("storyListTitle").textContent=activeStoryCategory==="all"?"మన కథలన్నీ":storyCategories[activeStoryCategory];
  list.innerHTML=data.map(({x,i})=>'<button class="story-card '+x[0]+'-story-card" data-story="'+i+'"><span class="story-card-art"><i></i><i></i><strong>'+x[1]+'</strong></span><span class="story-card-copy"><b>'+x[2]+'</b><small>'+storyCategories[x[0]]+'</small></span></button>').join("");
- list.querySelectorAll("[data-story]").forEach(b=>b.addEventListener("click",()=>openStory(Number(b.dataset.story))));
+ if(!data.length){list.innerHTML='<p class="story-empty">ఈ విభాగంలో కథలు కనిపించడం లేదు. అన్ని కథలు ఎంచుకుని చూడండి.</p>';return;}list.querySelectorAll("[data-story]").forEach(b=>b.addEventListener("click",()=>openStory(Number(b.dataset.story))));
 }
 function openStory(i){
  activeStory=i;const x=littleStories[i];stopStoryVoice();document.getElementById("storyBrowse").classList.add("hidden");const reader=document.getElementById("storyReader");reader.classList.remove("hidden");
@@ -114,8 +114,8 @@ function readStoryPartByPart(i,part){
  const intro=part==="story"?"హాయ్ చిన్నారులూ! నేను సూరి. రండి, ఈ కథ విందాం. ":"";
  speakStoryPart(intro+content,part==="careful"?"subbu":"suri",token);
 }
-document.getElementById("storyCategories").querySelectorAll("[data-cat]").forEach(b=>b.addEventListener("click",()=>{activeStoryCategory=b.dataset.cat;document.querySelectorAll("[data-cat]").forEach(x=>x.classList.toggle("active",x===b));renderStoryList()}));
-document.querySelector(".story-all-button").addEventListener("click",()=>{activeStoryCategory="all";document.querySelectorAll("[data-cat]").forEach(x=>x.classList.toggle("active",x.classList.contains("story-all-button")));renderStoryList()});
+document.getElementById("storyCategories").querySelectorAll("[data-cat]").forEach(b=>b.addEventListener("click",()=>{activeStoryCategory=b.dataset.cat;document.querySelectorAll("[data-cat]").forEach(x=>x.classList.toggle("active",x===b));renderStoryList();document.getElementById("storyListTitle").scrollIntoView({behavior:"smooth",block:"start"})}));
+document.querySelector(".story-all-button").addEventListener("click",()=>{activeStoryCategory="all";document.querySelectorAll("[data-cat]").forEach(x=>x.classList.toggle("active",x.classList.contains("story-all-button")));renderStoryList();document.getElementById("storyListTitle").scrollIntoView({behavior:"smooth",block:"start"})});
 renderStoryList();
 
 function updateOnline(){const el=document.getElementById("onlineStatus");const online=navigator.onLine;el.innerHTML=online?'<svg viewBox="0 0 24 24"><path d="M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0M12 20h.01"/></svg>':'<svg viewBox="0 0 24 24"><path d="M3 3 21 21M5 12.5a10 10 0 0 1 7-2.8M8.5 16a5 5 0 0 1 7 0"/></svg>';el.classList.toggle("offline",!online);el.title=online?"Online":"Offline";el.setAttribute("aria-label",el.title)}

@@ -368,3 +368,13 @@
 .voice-play{width:40px;height:40px;min-height:40px;padding:0;margin-top:7px;display:inline-flex;align-items:center;justify-content:center;border-radius:50%;gap:0}
 .voice-play svg{width:23px;height:23px}
 @media(max-height:680px){.talk-bubble span{font-size:12px;line-height:1.45;min-height:0}.voice-play{width:35px;height:35px;min-height:35px;margin-top:5px}.voice-play svg{width:20px;height:20px}}
+
+
+/* Story browser: show the complete story collection first, with category filters */
+.story-all-button{width:100%;margin:12px 0 3px;padding:13px 16px;border:2px solid #cce8d4;border-radius:18px;background:#f0fbf2;color:#17613d;font-size:17px;font-weight:900;text-align:center;box-shadow:0 4px 0 #dceee0}
+.story-all-button.active{background:#dff5e5;border-color:#77c58e}
+.story-category{cursor:pointer}
+.story-category.active{outline:3px solid #5eae7a;outline-offset:1px}
+.story-listen-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:14px 0}
+.story-listen-actions .story-voice{min-height:48px;font-size:14px;line-height:1.45}
+@media(max-width:360px){.story-all-button{font-size:15px}.story-listen-actions{gap:6px}.story-listen-actions .story-voice{font-size:12px;padding:9px 7px}}

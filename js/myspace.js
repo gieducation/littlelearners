@@ -36,9 +36,11 @@
  }
  function hidePanel(){panel.classList.add("hidden");panel.innerHTML=""}
  function choices(k){
+  const customValue=profile[k]&&!options[k].includes(profile[k]);
+  if(customValue&&!profile.customAnswers[k])profile.customAnswers[k]=profile[k];
   return '<div class="myspace-choice-grid">'+options[k].map(v=>'<button type="button" class="myspace-choice '+(profile[k]===v?"active":"")+'" data-k="'+k+'" data-v="'+esc(v)+'">'+v+'</button>').join("")+
-   '<button type="button" class="myspace-choice '+(profile[k]==="custom"?"active":"")+'" data-k="'+k+'" data-v="custom">➕ నాకు నచ్చినది లేదు</button></div>'+
-   '<input data-custom="'+k+'" placeholder="నా సమాధానం నేనే రాస్తాను..." value="'+esc(profile.customAnswers?.[k]||"")+'" '+(profile[k]==="custom"?"":"hidden")+'>';
+   '<button type="button" class="myspace-choice '+((profile[k]==="custom"||customValue)?"active":"")+'" data-k="'+k+'" data-v="custom">➕ నాకు నచ్చినది లేదు</button></div>'+
+   '<input data-custom="'+k+'" placeholder="నా సమాధానం నేనే రాస్తాను..." value="'+esc(profile.customAnswers?.[k]||"")+'" '+((profile[k]==="custom"||customValue)?"":"hidden")+'>';
  }
  function edit(){
   show('<h3>🧒 నా వివరాలు నింపుదాం</h3>'+
@@ -110,7 +112,7 @@
     outCtx.drawImage(photoSource,sx,sy,side,side,0,0,512,512);
     profile.photo=out.toDataURL("image/jpeg",.78);
    }
-   Object.keys(options).forEach(k=>{if(profile[k]==="custom")profile[k]=(profile.customAnswers[k]||"custom")});
+   Object.keys(options).forEach(k=>{if(profile[k]==="custom"||(profile[k]&&!options[k].includes(profile[k])))profile[k]=(profile.customAnswers[k]||"custom")});
    if(save())card();
   };
   get("msCancel").onclick=hidePanel;

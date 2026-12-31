@@ -649,3 +649,21 @@ body.rhymes-fullscreen #rhymesScreen{position:fixed;inset:0;z-index:31;display:b
 .myspace-id-avatar img,.myspace-avatar img{width:100%;height:100%;display:block;object-fit:cover;border-radius:inherit}
 .myspace-id-avatar{overflow:hidden}
 .myspace-avatar{overflow:hidden}
+
+
+/* My Little World interaction and responsive panel fixes */
+.myspace-screen{box-sizing:border-box;width:100%;min-width:0;overflow-x:hidden;padding-bottom:calc(28px + env(safe-area-inset-bottom))}
+.myspace-panel{box-sizing:border-box;width:100%;min-width:0;scroll-margin-top:14px;overflow-wrap:anywhere}
+.myspace-photo-crop canvas{display:block;width:100%;height:100%;object-fit:cover}
+.myspace-photo-crop{isolation:isolate}
+.myspace-photo-editor input[type=range]{min-height:28px;cursor:pointer;touch-action:pan-y}
+.myspace-panel-actions button{flex:1 1 135px;white-space:normal;line-height:1.45}
+.myspace-id-preview{overflow:hidden}
+.myspace-id-avatar img{object-fit:cover}
+@media(max-width:420px){
+ .myspace-screen{padding-left:0;padding-right:0}
+ .myspace-profile-card,.myspace-panel{padding:13px 11px}
+ .myspace-photo-crop{width:min(190px,70vw);height:min(190px,70vw)}
+ .myspace-big-grid{gap:8px}
+ .myspace-big-card{min-width:0}
+}
